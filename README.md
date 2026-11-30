@@ -14,7 +14,7 @@ Without Docker: `cd backend && python -m venv .venv && . .venv/bin/activate && p
 
 **Quick demo of the whole flow:** with the API running, `pip install httpx && python scripts/demo_walkthrough.py --lockout` runs sign-up, posting, admin approval, search, favourites, history, refresh tokens and rate limiting (28 checks). A 5-minute browser script is in `docs/DEMO.md`.
 
-**Frontend ↔ backend integration tests:** with the API running, `npm run test:integration` renders the real sign-up, login, admin login, search, property page, save, draft, My Properties and moderation components against it (map widgets are stubbed).
+**Frontend ↔ backend integration tests (need Node 22+):** with the API running, `npm run test:integration` renders the real sign-up, login, admin login, search, property page, save, draft, My Properties and moderation components against it (map widgets are stubbed).
 
 **B. Browser-only demo:** leave `NEXT_PUBLIC_API_URL` empty; the app runs on sample data in localStorage as before.
 

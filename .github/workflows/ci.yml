@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20, cache: npm }
+        with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npm run build
@@ -45,7 +45,7 @@ jobs:
         working-directory: backend
         env: { DATABASE_URL: "postgresql+asyncpg://aashiana:aashiana@localhost:5432/aashiana", CORS_ORIGINS: "http://localhost:3000" }
       - uses: actions/setup-node@v4
-        with: { node-version: 20, cache: npm }
+        with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: sleep 5 && npm run test:integration
         env: { TEST_API_URL: "http://127.0.0.1:8000" }
