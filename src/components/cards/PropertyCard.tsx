@@ -1,0 +1,47 @@
+"use client";
+import Link from "next/link";
+import Image from "next/image";
+import { Bath, BedDouble, Heart, Maximize, MapPin } from "lucide-react";
+import type { Property } from "@/types";
+import { formatMoney } from "@/lib/format";
+import { useRouter } from "next/navigation";
+import { useSavedProperties } from "@/hooks/useSavedProperties";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
+import { loginUrl, withIntent } from "@/lib/auth";
+import { Tag } from "@/components/ui/Tag";
+import { API_ENABLED } from "@/lib/api";
+
+export function PropertyCard({ property: p, layout = "grid", actions, priority = false, badge, footer, showSave = true }: { property: Property; layout?: "grid" | "list"; actions?: React.ReactNode; priority?: boolean; badge?: React.ReactNode; footer?: React.ReactNode; showSave?: boolean }) {
+  const { isSaved, toggle } = useSavedProperties();
+  const on = isSaved(p.id);
+  const router = useRouter();
+  const { user } = useCurrentUser();
+  // Saving needs an account: send visitors to Login and finish the save afterwards.
+  const onHeart = () => { if (user) toggle(p.id); else router.push(loginUrl(withIntent(window.location.pathname + window.location.search, "save", p.id))); };
+  return (
+    <article className={`card card--hover property-card property-card--${layout}`}>
+      <div className="property-card__media">
+        {p.image ? <Image src={p.image} alt={p.alt} width={800} height={600} priority={priority} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" /> : <div className="property-card__placeholder" role="img" aria-label="No image added yet">No image yet</div>}
+        <span className="property-card__area">{p.area}</span>
+        {showSave && <button className="heart" aria-pressed={on && !!user} aria-label={on && user ? `Remove ${p.title} from saved` : `Save ${p.title}`} onClick={onHeart}>
+          <Heart size={20} fill={on && user ? "currentColor" : "none"} />
+        </button>}
+      </div>
+      <div className="property-card__body">
+        <div className="card-tags"><Tag>{p.type} · {p.mode}</Tag>{p.source === "user" && <Tag tone="warn">{API_ENABLED ? "Seller listing" : "Seller listing (demo)"}</Tag>}{badge}</div>
+        <h3><Link href={`/property/${p.id}`}>{p.title}</Link></h3>
+        <ul className="meta">
+          <li><MapPin size={14} />{p.area}</li>
+          {p.beds > 0 && <li><BedDouble size={14} />{p.beds} bed</li>}
+          {p.baths > 0 && <li><Bath size={14} />{p.baths} bath</li>}
+          <li><Maximize size={14} />{p.size.toLocaleString()} {p.unit}</li>
+        </ul>
+        <div className="property-card__foot">
+          <strong className="price">{formatMoney(p.price)}{p.mode === "Rent" ? "/mo" : ""}</strong>
+          {actions ?? <Link className="btn btn--outline btn--sm" href={`/property/${p.id}`}>View</Link>}
+        </div>
+        {footer}
+      </div>
+    </article>
+  );
+}

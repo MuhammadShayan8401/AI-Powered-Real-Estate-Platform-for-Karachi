@@ -1,0 +1,30 @@
+# Render Blueprint: managed PostgreSQL + the FastAPI backend (deploy with "New > Blueprint").
+databases:
+  - name: aashiana-db
+    plan: free
+services:
+  - type: web
+    name: aashiana-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /health
+    # Photos are stored under UPLOAD_DIR (/srv/uploads). The free plan has no persistent disk, so uploads vanish on redeploy:
+    # add a paid disk mounted at /srv/uploads, or swap backend/app/storage.py for an S3-compatible bucket.
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: aashiana-db, property: connectionString }
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENVIRONMENT
+        value: production
+      - key: TRUST_PROXY
+        value: "true"                         # Render appends the real client IP; used for login rate limiting
+      - key: CORS_ORIGINS
+        value: https://YOUR-APP.vercel.app   # set to your Vercel URL
+      - key: SEED_DEMO_DATA
+        value: "true"                         # demo accounts for the defence; set false afterwards
+      - key: ADMIN_PASSWORD
+        sync: false                           # choose your own; do not keep the README demo password online
+      - key: SELLER_PASSWORD
+        sync: false
