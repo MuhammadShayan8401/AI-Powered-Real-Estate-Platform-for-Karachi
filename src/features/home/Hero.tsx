@@ -39,10 +39,9 @@ export function Hero() {
         <Image src="/images/karachi-skyline-hero.webp" alt="Karachi coastline and skyline at sunset" fill priority sizes="100vw" />
       </motion.div>
       <div className="hero__veil" />
-      <motion.div className="wrap hero__content" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } } }}>
-        <motion.div className="eyebrow" variants={{ hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}>Property valuation · Karachi</motion.div>
+        <motion.div className="wrap hero__content" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } } }}>
         <motion.h1 variants={{ hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}>Know what a home is <em>truly</em> worth.</motion.h1>
-        <motion.p variants={{ hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}>Check asking prices, score locations and see the outlook for Karachi neighbourhoods.</motion.p>
+        <motion.p variants={{ hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}>Real prices, location scores and area trends across Karachi.</motion.p>
         <motion.div className="search-panel" variants={{ hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}>
           <Segmented<Mode> label="Search mode" value={mode} onChange={setMode} options={[{ value: "smart", label: "Smart Search" }, { value: "filter", label: "Filter Search", icon: <SlidersHorizontal size={15} aria-hidden="true" /> }]} />
           {mode === "smart" ? (

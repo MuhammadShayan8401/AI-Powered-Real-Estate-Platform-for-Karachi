@@ -25,13 +25,13 @@
 .grid--two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); } .grid--stats-sm { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 0 0 20px; }
 .grid--rings { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 /* Hero */
-.hero { position: relative; min-height: min(100vh, 860px); display: flex; align-items: flex-end; color: var(--white); overflow: hidden; background: var(--espresso); }
+.hero { position: relative; min-height: min(100vh, 860px); display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); overflow: hidden; background: var(--espresso); }
 .hero__layer { position: absolute; inset: -6% 0 -2%; will-change: transform; } .hero__layer img { object-fit: cover; object-position: 50% 60%; animation: kenburns 26s ease-in-out infinite alternate; }
 @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.07); } }
 .hero__veil { position: absolute; inset: 0; background: linear-gradient(180deg, #24201d8c 0%, #24201d33 32%, #24201dcc 78%, #24201df0 100%); }
-.hero__content { position: relative; width: 100%; padding-top: 120px; padding-bottom: 32px; }
-.hero h1 { font-size: clamp(52px, 8vw, 112px); max-width: 11ch; letter-spacing: -0.035em; } .hero h1 em { color: #e9c7a5; } .hero .eyebrow { color: #e9c7a5; }
-.hero p { max-width: 48ch; font-size: 19px; color: #f1e6da; margin: 18px 0 22px; }
+.hero__content { position: relative; width: 100%; padding-top: 96px; padding-bottom: 48px; display: flex; flex-direction: column; align-items: center; }
+.hero h1 { font-size: clamp(38px, 5.2vw, 72px); max-width: 18ch; margin-left: auto; margin-right: auto; letter-spacing: -0.035em; } .hero h1 em { color: #e9c7a5; }
+.hero p { max-width: 60ch; font-size: 18px; color: #f1e6da; margin: 14px auto 24px; }
 .search-bar { background: var(--cream); color: var(--espresso); border-radius: var(--radius-lg); padding: 16px; display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 12px; align-items: end; max-width: 980px; box-shadow: 0 2px 4px #24201d0a, 0 18px 44px #24201d29; }
 .steps { font-size: 19px; line-height: 2.1; padding-left: 22px; list-style: decimal; }
 .stat strong { font: 400 62px/1 var(--font-serif); display: block; }
