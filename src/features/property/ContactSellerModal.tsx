@@ -23,9 +23,9 @@ export function ContactSellerModal({ property: p, open, onClose }: { property: P
   const close = () => { setDone(false); setErrors({}); onClose(); };
   return (
     <Modal open={open} title="Contact seller" onClose={close}>
-      <Notice>Demo only: no message is sent and nothing is stored. Use the details below to get in touch.</Notice>
+      <Notice>Demo: no message is sent. Use the details below.</Notice>
       <dl className="spec-list"><div><dt>Seller</dt><dd>{p.seller?.name}</dd></div><div><dt>Phone</dt><dd>{p.seller?.phone}</dd></div><div><dt>Email</dt><dd>{p.seller?.email}</dd></div></dl>
-      {done ? <Notice tone="success">Practice enquiry checked: in a live version this would be delivered to the seller.</Notice> : (
+      {done ? <Notice tone="success">Demo: nothing was sent.</Notice> : (
         <form className="form-card" onSubmit={submit} noValidate>
           <Input label="Your name" value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} error={errors.name} />
           <Input label="Your email" type="email" value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} error={errors.email} />

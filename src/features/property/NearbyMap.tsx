@@ -28,10 +28,10 @@ export function NearbyMap({ property: p }: { property: Property }) {
     <div className="card details-card">
       <h3 className="h3">Location and nearby facilities</h3>
       <PropertyMap pins={pins} height={340} label={`Map showing ${p.title}`} />
-      <p className="muted">Pin is placed near the centre of {p.area}; exact addresses are not verified.</p>
-      {API_ENABLED && (loading ? <p className="muted" aria-busy="true">Looking up facilities within 1 km…</p>
+      <p className="muted">Approximate location.</p>
+      {API_ENABLED && (loading ? <p className="muted" aria-busy="true">Finding nearby facilities…</p>
         : near?.available ? <div className="card-tags" aria-label="Facilities within 1 km">{Object.entries(near.counts).map(([k, v]) => <Tag key={k}>{k}: {v}</Tag>)}</div>
-        : <p className="muted">Nearby facilities are unavailable right now (the OpenStreetMap service did not respond).</p>)}
+        : <p className="muted">Nearby facilities are unavailable right now.</p>)}
       <p className="muted">Map data © OpenStreetMap contributors.</p>
     </div>
   );

@@ -35,11 +35,7 @@ export function useCurrentUser() {
   };
   // Backend mode: also drop browsing/chat data so one person's activity is not left for the next user of this browser.
   const logout = () => {
-<<<<<<< HEAD
     if (API_ENABLED) { endSession("user"); removeKey(KEYS.viewed); removeKey(KEYS.chat); removeKey(KEYS.toolPrice); removeKey(KEYS.toolForecast); removeKey(KEYS.toolInvest); } else setToken("user", null);
-=======
-    if (API_ENABLED) { endSession("user"); removeKey(KEYS.viewed); removeKey(KEYS.chat); } else setToken("user", null);
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
     removeKey(KEYS.user); lastCheck = 0;
   };
   return { user, ready, setUser, logout };

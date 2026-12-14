@@ -54,7 +54,7 @@ function AdminPanel() {
       </aside>
       <main className="admin__main">
         <h1>{section}</h1>
-        {API_ENABLED ? <Notice>Connected to the live API. Users, listings and moderation are real; valuation, report and data-quality panels stay sample data until the AI sprints.</Notice> : <Notice>Demo admin with sample records. No backend is connected, so changes are not saved.</Notice>}
+        {API_ENABLED ? <Notice>Live API. Valuation, report and data-quality panels are sample data.</Notice> : <Notice>Demo admin with sample records. Changes are not saved.</Notice>}
         {API_ENABLED && adm.error && <Notice tone="error">{adm.error}</Notice>}
         {adminMsg && <Notice tone="error">{adminMsg}</Notice>}
         {section === "Overview" && <>
@@ -73,7 +73,7 @@ function AdminPanel() {
           {listingView === "sample" && !API_ENABLED && <div className="card table-card"><div className="toolbar">{search}</div>
           <div className="table-scroll"><table><thead><tr><th scope="col">Title</th><th scope="col">Area</th><th scope="col">Price</th><th scope="col">Mode</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead><tbody>{listings.map((p) => <tr key={p.id}><td>{p.title}</td><td>{p.area}</td><td>{formatMoney(p.price)}</td><td>{p.mode}</td><td><button className="btn btn--outline btn--sm" onClick={() => setRemoved((r) => [...r, p.id])}>Remove</button></td></tr>)}</tbody></table></div></div>}</>}
         {section === "Valuations" && <div className="card table-card"><div className="table-scroll"><table><thead><tr><th scope="col">Area</th><th scope="col">Type</th><th scope="col">Estimate</th><th scope="col">Verdict</th></tr></thead><tbody>{ADMIN_VALUATIONS.map((r, i) => <tr key={i}><td>{r.area}</td><td>{r.type}</td><td>{r.estimate}</td><td>{r.verdict}</td></tr>)}</tbody></table></div></div>}
-        {section === "Reports" && <div className="card"><h3 className="h3">Reports</h3><ul className="plain-list"><li>Monthly valuation summary</li><li>Model accuracy: MAE, RMSE and MAPE against the area-average baseline</li><li>Listing coverage by area</li></ul><p className="muted">Report export needs the backend and is not implemented here.</p></div>}
+        {section === "Reports" && <div className="card"><h3 className="h3">Reports</h3><ul className="plain-list"><li>Monthly valuation summary</li><li>Model accuracy: MAE, RMSE and MAPE against the area-average baseline</li><li>Listing coverage by area</li></ul><p className="muted">Export is not available yet.</p></div>}
         {section === "Data quality" && <div className="card"><h3 className="h3">Data quality (sample)</h3><BarList rows={DATA_QUALITY.map((d) => [d.label, d.value])} format={(v) => `${v}%`} max={100} /></div>}
       </main>
     </div>

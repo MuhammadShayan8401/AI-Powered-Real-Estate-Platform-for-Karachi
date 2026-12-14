@@ -25,8 +25,8 @@ export function ComparisonView() {
       <div className="chips" role="group" aria-label="Choose 2 to 4 areas">
         {AREAS.map((a) => <button key={a.name} className={`chip ${selected.includes(a.name) ? "is-on" : ""}`} aria-pressed={selected.includes(a.name)} onClick={() => toggle(a.name)}>{a.name}</button>)}
       </div>
-      <p className="muted">Select 2 to 4 areas. Best and weakest values are marked per row, based on what each metric means.</p>
-      <Notice>Sample data. For price and rent, lower is marked favourable from a buyer or tenant view; for scores and growth, higher is favourable.</Notice>
+      <p className="muted">Select 2 to 4 areas.</p>
+      <Notice>Sample data. Best and weakest are marked per row.</Notice>
       {chosen.length < 2 ? <div className="card empty"><p>Select at least two areas to compare.</p></div> : (<>
         <div className="card table-card"><div className="table-scroll"><table>
           <thead><tr><th scope="col">Metric</th>{chosen.map((a) => <th scope="col" key={a.name}>{a.name}</th>)}</tr></thead>

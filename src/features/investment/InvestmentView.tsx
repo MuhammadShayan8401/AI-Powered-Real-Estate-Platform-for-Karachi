@@ -1,12 +1,8 @@
 "use client";
-<<<<<<< HEAD
 import { useMemo } from "react";
 import { KEYS } from "@/lib/storage";
 import { useRememberedState } from "@/hooks/useRememberedState";
 import { PrintButton } from "@/components/ui/PrintButton";
-=======
-import { useMemo, useState } from "react";
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
 import { analyseInvestment } from "@/lib/investment";
 import { formatPct, formatPkr, formatMoney } from "@/lib/format";
 import { useHistory } from "@/hooks/useHistory";
@@ -21,11 +17,7 @@ import { LineChart } from "@/components/charts/LineChart";
 const DEFAULTS = { price: "50000000", rent: "180000", expense: "15", costs: "120000", vacancy: "5", growth: "7", years: "5" };
 
 export function InvestmentView() {
-<<<<<<< HEAD
   const [f, setF] = useRememberedState(KEYS.toolInvest, DEFAULTS);
-=======
-  const [f, setF] = useState(DEFAULTS);
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
   const { log } = useHistory();
   const n = (k: keyof typeof DEFAULTS) => Math.max(0, Number(f[k]) || 0);
   const years = Math.min(30, Math.max(1, Math.round(n("years"))));
@@ -47,11 +39,8 @@ export function InvestmentView() {
         <Button variant="outline" disabled={!priceOk} onClick={() => log({ kind: "Investment", summary: `${formatMoney(n("price"))}, ${years} years`, result: `Net yield ${formatPct(r.netYield)}` })}>Save to history</Button>
       </div>
       <div>
-        <Notice>Calculated live from your inputs and assumptions. This is decision support, not financial advice.</Notice>
-<<<<<<< HEAD
+        <Notice>Decision support, not financial advice.</Notice>
         <div className="button-row"><PrintButton /></div>
-=======
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
         <div className="grid grid--stats-sm">
           <StatCard label="Annual rent (after vacancy)" value={formatPkr(r.annualRent)} />
           <StatCard label="Estimated expenses" value={formatPkr(r.expenses)} />
@@ -63,7 +52,7 @@ export function InvestmentView() {
         <div className="card">
           <h3 className="h3">Summary <Tag tone={r.tone === "good" ? "good" : r.tone === "ok" ? "warn" : "bad"}>{r.verdict}</Tag></h3>
           <BarList rows={[["Net income over period", Math.max(0, r.netIncome * years)], ["Assumed appreciation", Math.max(0, r.appreciation)], ["Expenses over period", r.expenses * years]]} format={formatPkr} />
-          <p className="muted">Assumes constant rent and steady appreciation, and no financing costs. ROI = (net income over the period + appreciation) ÷ purchase price.</p>
+          <p className="muted">Assumes constant rent and no financing costs.</p>
         </div>
         <div className="card"><h3 className="h3">Cumulative return</h3>
           <LineChart labels={r.cumulative.map((_, i) => (i === 0 ? "Now" : `${i}y`))} series={[{ name: "Income plus appreciation", values: r.cumulative, color: "var(--terracotta)" }]} format={formatMoney} />

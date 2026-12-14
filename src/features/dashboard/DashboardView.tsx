@@ -20,11 +20,7 @@ import { API_ENABLED, api } from "@/lib/api";
 type Tab = "Overview" | "My Properties" | "Saved" | "History" | "Notifications" | "Settings";
 const GUEST: UserProfile = { name: "Demo User", email: "demo@example.com", role: "User" };
 const NOTICES: Record<string, string> = { submitted: "Your listing was submitted and is now Pending Approval. It will appear in search after an admin approves it.", draft: "Draft saved. You can finish and submit it from My Properties." };
-<<<<<<< HEAD
 const NOTIFICATIONS = ["Sample: a saved property was updated.", "Sample: your price check was completed.", "Welcome! Explore the tools from the navigation bar."];
-=======
-const NOTIFICATIONS = ["Sample: a saved property was updated.", "Sample: your price check was completed.", "Welcome! Explore the AI tools from the navigation bar."];
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
 
 export function DashboardView({ initialTab, notice }: { initialTab?: string; notice?: string }) {
   const { user: session, logout } = useCurrentUser();
@@ -53,7 +49,7 @@ export function DashboardView({ initialTab, notice }: { initialTab?: string; not
 
   return (
     <section className="section section--top"><div className="wrap">
-      {!API_ENABLED && <Notice>Demo account stored only in this browser. No backend is connected.</Notice>}
+      {!API_ENABLED && <Notice>Demo account, stored in this browser.</Notice>}
       {notice && NOTICES[notice] && <Notice tone="success">{NOTICES[notice]}</Notice>}
       <div className="profile"><span className="avatar" aria-hidden="true">{user.name.charAt(0).toUpperCase()}</span><div><strong>{user.name}</strong><div className="muted">{user.email}</div></div>{session && <div className="profile__actions"><Button variant="accent" small href="/post-property">Post an Ad</Button><Button variant="outline" small onClick={logout}>Log out</Button></div>}</div>
       <div className="chips" role="tablist" aria-label="Dashboard sections">{TABS.map((t) => <button key={t} role="tab" aria-selected={tab === t} className={`chip ${tab === t ? "is-on" : ""}`} onClick={() => setTab(t)}>{t}</button>)}</div>

@@ -35,16 +35,16 @@ export function ResetPasswordForm() {
         {done ? <>
           <CheckCircle2 size={36} aria-hidden="true" className="auth__icon" />
           <h1>Password <em>updated</em></h1>
-          <Notice tone="success">Demo confirmation: no password was changed or stored, because this frontend has no reset service. In a live version your new password would now be active.</Notice>
+          <Notice tone="success">Demo: no password was changed.</Notice>
           <Button variant="accent" href="/login">Back to login</Button>
         </> : <form className="auth__form auth__form--inner" onSubmit={submit} noValidate>
           <h1>Set a new <em>password</em></h1>
-          <p className="lead">Choose a password with at least 8 characters.</p>
+          <p className="lead">At least 8 characters.</p>
           <Field label="New password" error={errors.password}><input className="control" type="password" value={password} autoComplete="new-password" onChange={(e) => { setPassword(e.target.value); setErrors({ ...errors, password: undefined }); }} /></Field>
           <Field label="Confirm new password" error={errors.confirm}><input className="control" type="password" value={confirm} autoComplete="new-password" onChange={(e) => { setConfirm(e.target.value); setErrors({ ...errors, confirm: undefined }); }} /></Field>
           {failure && <Notice tone="error">{failure}</Notice>}
           <Button variant="accent" full disabled={loading}>{loading ? "Saving…" : "Update password"}</Button>
-          <Notice>Demo only: this simulates the step. No reset token is checked and no password is stored.</Notice>
+          <Notice>Demo only: nothing is stored.</Notice>
           <Link className="link-btn" href="/login">Back to Login</Link>
         </form>}
       </div>

@@ -5,5 +5,5 @@ import { SavedView } from "@/features/saved/SavedView";
 
 export const metadata: Metadata = { title: "Saved Properties" };
 export default function SavedPage() {
-  return (<><PageHeader eyebrow="Saved properties" title={<>Your <em>shortlist</em></>} intro="Search, remove and compare up to three saved homes." /><AccessGate nextPath="/saved-properties" what="Saved properties belong to your account."><SavedView /></AccessGate></>);
+  return (<><PageHeader eyebrow="Saved properties" title={<>Your <em>shortlist</em></>} intro="Compare up to three saved homes." /><AccessGate nextPath="/saved-properties" what="Saved properties belong to your account."><SavedView /></AccessGate></>);
 }

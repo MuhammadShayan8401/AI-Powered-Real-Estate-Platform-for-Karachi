@@ -18,4 +18,4 @@ export const TOOLS = [
   { href: "/search", icon: "Search", title: "Smart Search", text: "Filter by area, budget and size." },
 ] as const;
 
-export const DEMO_NOTICE = "Sample data: figures are illustrative and are not verified market prices.";
+export const DEMO_NOTICE = "Sample data. Figures are illustrative.";

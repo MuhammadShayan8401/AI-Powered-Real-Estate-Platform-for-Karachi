@@ -38,7 +38,7 @@
 .cta { background: var(--espresso); color: var(--white); border-radius: 32px; padding: 64px 28px; text-align: center; display: grid; gap: 20px; justify-items: center; }
 /* Footer */
 .footer { background: var(--espresso); color: #d8c9bb; padding: 64px 0 28px; }
-.footer__grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 28px; } .footer__grid p { max-width: 34ch; }
+.footer__grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 28px; } .footer__grid p { max-width: 34ch; }
 .footer h2 { font-size: 15px; color: var(--white); margin-bottom: 8px; letter-spacing: 0; } .footer a, .footer__line { display: block; padding: 4px 0; }
 .footer__note { margin-top: 10px; font-size: 13px; } .footer__legal { margin-top: 40px; font-size: 13px; }
 /* Auth */
@@ -60,7 +60,6 @@
   .search-bar { grid-template-columns: 1fr 1fr; } .footer__grid { grid-template-columns: 1fr 1fr; } .section { padding: 56px 0; }
   .admin__side { flex-direction: row; flex-wrap: wrap; align-items: center; } .admin__side nav { flex-direction: row; overflow-x: auto; max-width: 100%; min-width: 0; } .admin__me { margin: 0 0 0 auto; }
 }
-<<<<<<< HEAD
 @media (max-width: 520px) { .search-bar { grid-template-columns: 1fr; } .footer__grid { grid-template-columns: 1fr; } .wrap { padding-left: 18px; padding-right: 18px; } .page-header { padding-top: 110px; } }
 
 /* Framer navbar: gliding hover and active highlights, animated mobile menu */
@@ -74,6 +73,3 @@
 .nav__mlinks a:hover, .nav__mlinks a[aria-current="page"] { opacity: 1; background: #ffffff1c; }
 .nav__mactions { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 4px 6px; } .nav__mactions .btn { flex: 1 1 auto; }
 @media (max-width: 900px) { .nav__mobile { display: block; width: 100%; order: 5; } .nav__pill.is-expanded { flex-wrap: wrap; row-gap: 4px; } }
-=======
-@media (max-width: 520px) { .search-bar { grid-template-columns: 1fr; } .footer__grid { grid-template-columns: 1fr; } .wrap { padding: 0 18px; } .page-header { padding-top: 110px; } }
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31

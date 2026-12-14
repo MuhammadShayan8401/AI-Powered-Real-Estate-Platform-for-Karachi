@@ -4,11 +4,7 @@
   --espresso: #24201d; --brown: #6b5142; --border: #e8ded1; --white: #fff;
   --good-bg: #e3ebd6; --good-fg: #3d5222; --bad-bg: #f4d9cf; --bad-fg: #7d3418; --warn-bg: #f3e5c0; --warn-fg: #5a4208;
   /* Type */
-<<<<<<< HEAD
   --font-sans: "Hanken Grotesk", system-ui, sans-serif; --font-serif: "Newsreader", Georgia, serif; --font-urdu: "Noto Nastaliq Urdu", serif;
-=======
-  --font-sans: "Inter", system-ui, sans-serif; --font-serif: "Instrument Serif", Georgia, serif; --font-urdu: "Noto Nastaliq Urdu", serif;
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
   /* Box system */
   --radius-card: 30px; --radius-field: 16px; --radius-lg: 34px; --pad-card: 30px;
   --shadow: 0 1px 2px #24201d0a, 0 10px 30px #24201d0f; --shadow-lg: 0 2px 4px #24201d0a, 0 22px 50px #24201d1a;

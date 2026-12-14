@@ -8,7 +8,7 @@ export function UnderstoodPanel({ parsed, edited }: { parsed: ParsedQuery; edite
       {rows.length > 0 && <dl className="understood__list">{rows.map((r) => <div key={r.label}><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>}
       <p className="understood__why">{explainMatch(parsed)}</p>
       {parsed.notes.length > 0 && <ul className="understood__notes" aria-label="Not applied">{parsed.notes.map((n) => <li key={n}>{n}</li>)}</ul>}
-      {edited && <p className="muted">You have changed the filters manually since this search, so the results follow your edits.</p>}
+      {edited && <p className="muted">Results follow your edits.</p>}
     </section>
   );
 }

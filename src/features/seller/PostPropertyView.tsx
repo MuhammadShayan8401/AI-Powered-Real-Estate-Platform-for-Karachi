@@ -65,9 +65,9 @@ export function PostPropertyView({ editId }: { editId?: string }) {
 
   return (
     <section className="section section--top"><div className="wrap wrap--narrow">
-      {(!user?.phone || user.name === "Demo User") && step === "edit" && <Notice>Please complete your seller details (name and phone) before submitting. They are saved to your profile for next time.</Notice>}
-      <Notice>{API_ENABLED ? "Your listing is saved to the Aashiana database. It becomes public after an administrator approves it. Photos are resized in your browser before upload." : "Local frontend demo: your listing is stored in this browser only and reviewed by the Admin demo account. It is not published to other users or devices."}</Notice>
-      {editId && existing && existing.status !== "Draft" && <Notice>Saving changes to this {existing.status.toLowerCase()} listing sends it back to Pending Approval.</Notice>}
+      {(!user?.phone || user.name === "Demo User") && step === "edit" && <Notice>Add your name and phone before submitting.</Notice>}
+      <Notice>{API_ENABLED ? "Listings go public after admin approval." : "Demo: stored in this browser and reviewed by the Admin demo account."}</Notice>
+      {editId && existing && existing.status !== "Draft" && <Notice>Saving sends this listing back to Pending Approval.</Notice>}
       <div ref={summary} tabIndex={-1} aria-live="polite">{message && <Notice tone={message.tone}>{message.text}</Notice>}{Object.keys(errors).length > 0 && <ul className="error-summary">{Object.values(errors).map((m) => <li key={m}>{m}</li>)}</ul>}</div>
       {step === "edit" ? <>
         <PropertyForm values={values} errors={errors} images={images} onChange={setValues} onImages={setImages} pin={pin} onPin={setPin} />

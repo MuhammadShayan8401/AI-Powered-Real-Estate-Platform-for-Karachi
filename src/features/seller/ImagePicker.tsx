@@ -28,7 +28,7 @@ export function ImagePicker({ images, onChange, error }: { images: string[]; onC
       <legend className="field__label">Property images (up to {MAX_IMAGES}, JPG, PNG or WebP, 8 MB each)</legend>
       <label htmlFor={id} className="btn btn--outline btn--sm image-picker__btn"><ImagePlus size={16} /> {busy ? "Processing…" : "Choose images"}</label>
       <input id={id} className="sr-only" type="file" multiple accept={ALLOWED_IMAGE_TYPES.join(",")} onChange={add} disabled={busy || images.length >= MAX_IMAGES} />
-      <p className="field__hint">Previews are resized and kept in this browser only. Nothing is uploaded to a server. The first image is the cover photo.</p>
+      <p className="field__hint">The first image is the cover photo.</p>
       {(error || problems.length > 0) && <ul className="field__error" role="alert">{error && <li>{error}</li>}{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
       {images.length > 0 && (
         <ul className="image-picker__grid">{images.map((src, i) => (

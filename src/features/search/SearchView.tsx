@@ -1,10 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-<<<<<<< HEAD
 import { LayoutGrid, List, Map as MapIcon, SlidersHorizontal } from "lucide-react";
-=======
-import { LayoutGrid, List, Map as MapIcon, SlidersHorizontal, Sparkles } from "lucide-react";
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
 import { SIZE_UNITS, SQFT_PER_UNIT, sqFtEquivalent } from "@/data/properties";
 import type { SizeUnit } from "@/types";
 import { AREA_NAMES } from "@/data/areas";
@@ -12,18 +8,11 @@ import { interpretQuery, type ParsedQuery } from "@/lib/smartSearch";
 import { useProperties } from "@/hooks/useProperties";
 import { useRemoteSearch } from "@/hooks/useRemoteSearch";
 import { API_ENABLED } from "@/lib/api";
-<<<<<<< HEAD
 import { PropertyMap, type MapBounds, type MapPin } from "@/components/map/PropertyMap";
 import { PropertyCard } from "@/components/cards/PropertyCard";
 import { Input, Select } from "@/components/forms/Field";
 import { Notice } from "@/components/ui/Notice";
 import { SkeletonCards } from "@/components/ui/Skeleton";
-=======
-import { PropertyMap, type MapPin } from "@/components/map/PropertyMap";
-import { PropertyCard } from "@/components/cards/PropertyCard";
-import { Input, Select } from "@/components/forms/Field";
-import { Notice } from "@/components/ui/Notice";
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
 import { Button } from "@/components/ui/Button";
 import { Segmented } from "@/components/forms/Segmented";
 import { SmartSearchBox } from "./SmartSearchBox";
@@ -45,11 +34,8 @@ export function SearchView({ initial }: { initial: SearchInit }) {
   const [sort, setSort] = useState<Sort>("Featured");
   const [list, setList] = useState(false);
   const [showMap, setShowMap] = useState(false);
-<<<<<<< HEAD
   const [hoverId, setHoverId] = useState<string | number | null>(null);
   const [areaBounds, setAreaBounds] = useState<MapBounds | null>(null);
-=======
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
   const [parsed, setParsed] = useState<ParsedQuery | null>(null);
   const [edited, setEdited] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -95,34 +81,21 @@ export function SearchView({ initial }: { initial: SearchInit }) {
   }, [f, sort, properties]);
   const results = API_ENABLED ? remote.items : localResults;
   const total = API_ENABLED ? remote.total : localResults.length;
-<<<<<<< HEAD
   // "Search this area" narrows the list to listings inside the visible map; the map itself keeps showing every result.
   const shown = useMemo(() => areaBounds ? results.filter((p) => p.latitude != null && p.longitude != null && p.latitude >= areaBounds.south && p.latitude <= areaBounds.north && p.longitude >= areaBounds.west && p.longitude <= areaBounds.east) : results, [results, areaBounds]);
-=======
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
   const pins = useMemo<MapPin[]>(() => results.filter((p) => p.latitude != null && p.longitude != null).map((p) => ({ id: p.id, lat: p.latitude!, lng: p.longitude!, label: `${p.title} · ${p.area}`, href: `/property/${p.id}` })), [results]);
 
   return (
     <section className="section section--top"><div className="wrap">
-<<<<<<< HEAD
-      <Notice>{API_ENABLED ? "Smart Search here is a rule-based sentence parser (the Gemini-powered version is planned for Phase 2). Results come from the live Aashiana API: admin-approved seller listings plus the seeded sample listings, which are illustrative and marked as sample." : "Smart Search here is a rule-based sentence parser, not a connected AI model. Results come from sample listings and seller listings approved in this browser (demo)."}</Notice>
+      <Notice>{API_ENABLED ? "Rule-based search. Sample listings are marked as sample." : "Rule-based demo search on sample listings."}</Notice>
       {API_ENABLED && remote.error && <Notice tone="error">{remote.error}</Notice>}
       <Segmented<View> label="Search mode" value={view} onChange={setView} options={[{ value: "smart", label: "Smart Search" }, { value: "filter", label: "Filter Search", icon: <SlidersHorizontal size={15} aria-hidden="true" /> }]} />
-=======
-      <Notice>{API_ENABLED ? "AI Smart Search here is a rule-based sentence parser (the Gemini-powered version is planned for Phase 2). Results come from the live Aashiana API: admin-approved seller listings plus the seeded sample listings, which are illustrative and marked as sample." : "AI Smart Search here is a rule-based sentence parser, not a connected AI model. Results come from sample listings and seller listings approved in this browser (demo)."}</Notice>
-      {API_ENABLED && remote.error && <Notice tone="error">{remote.error}</Notice>}
-      <Segmented<View> label="Search mode" value={view} onChange={setView} options={[{ value: "smart", label: "AI Smart Search", icon: <Sparkles size={15} aria-hidden="true" /> }, { value: "filter", label: "Filter Search", icon: <SlidersHorizontal size={15} aria-hidden="true" /> }]} />
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
       {view === "smart" ? <>
         <SmartSearchBox query={query} setQuery={setQuery} busy={busy} onSearch={(q) => void runSmart(q)} onClear={reset} />
         {parsed && <UnderstoodPanel parsed={parsed} edited={edited} />}
-        <p className="muted">Prefer to set filters yourself? <button type="button" className="link-btn" onClick={() => setView("filter")}>Switch to Filter Search</button>. Your current filters carry over.</p>
+        <p className="muted">Prefer filters? <button type="button" className="link-btn" onClick={() => setView("filter")}>Switch to Filter Search</button></p>
       </> : <>
-<<<<<<< HEAD
-        {parsed && <p className="muted">Filters were filled in from your search “{parsed.original}”. Edit them freely.</p>}
-=======
-        {parsed && <p className="muted">Filters were filled in from your AI search “{parsed.original}”. Edit them freely.</p>}
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
+        {parsed && <p className="muted">Filled from “{parsed.original}”. Edit freely.</p>}
         <div className="card filters">
           <Input label="Keyword" placeholder="villa, DHA…" value={f.keyword} onChange={set("keyword")} />
           <Select label="Location" value={f.area} onChange={set("area")} options={[ANY, ...AREA_NAMES]} />
@@ -139,11 +112,7 @@ export function SearchView({ initial }: { initial: SearchInit }) {
         </div>
       </>}
       <div className="toolbar">
-<<<<<<< HEAD
         <strong aria-live="polite">{API_ENABLED && remote.loading ? "Searching…" : `${areaBounds ? shown.length : total} ${(areaBounds ? shown.length : total) === 1 ? "property" : "properties"}`}</strong>
-=======
-        <strong aria-live="polite">{API_ENABLED && remote.loading ? "Searching…" : `${total} ${total === 1 ? "property" : "properties"}`}</strong>
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
         <div className="toolbar__views">
           {view === "smart" && <label className="sr-only" htmlFor="sort-smart">Sort results</label>}
           {view === "smart" && <select id="sort-smart" className="control control--sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>{["Featured", "Price: low to high", "Price: high to low"].map((o) => <option key={o}>{o}</option>)}</select>}
@@ -152,15 +121,10 @@ export function SearchView({ initial }: { initial: SearchInit }) {
           {pins.length > 0 && <button className={`btn btn--outline btn--sm ${showMap ? "is-on" : ""}`} aria-pressed={showMap} onClick={() => setShowMap(!showMap)}><MapIcon size={16} /> Map</button>}
         </div>
       </div>
-<<<<<<< HEAD
-      {areaBounds && <p className="muted">Showing only listings inside the selected map area. <button type="button" className="link-btn" onClick={() => setAreaBounds(null)}>Clear area</button></p>}
+      {areaBounds && <p className="muted">Showing the selected map area. <button type="button" className="link-btn" onClick={() => setAreaBounds(null)}>Clear area</button></p>}
       {showMap && pins.length > 0 && <div className="card" style={{ marginBottom: 16 }}><PropertyMap pins={pins} height={420} label="Map of search results" highlightId={hoverId} onPinClick={setHoverId} onSearchArea={setAreaBounds} areaActive={!!areaBounds} onClearArea={() => setAreaBounds(null)} /></div>}
       {API_ENABLED && remote.loading && !results.length ? <SkeletonCards list={list} count={list ? 4 : 6} /> : shown.length ? <div className={`grid ${list ? "grid--list" : "grid--cards"}`}>{shown.map((p, i) => <PropertyCard key={p.id} priority={i < 2} property={p} layout={list ? "list" : "grid"} onHover={setHoverId} linked={hoverId === p.id} />)}</div>
-=======
-      {showMap && pins.length > 0 && <div className="card" style={{ marginBottom: 16 }}><PropertyMap pins={pins} height={420} label="Map of search results" /></div>}
-      {results.length ? <div className={`grid ${list ? "grid--list" : "grid--cards"}`}>{results.map((p, i) => <PropertyCard key={p.id} priority={i < 2} property={p} layout={list ? "list" : "grid"} />)}</div>
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
-        : <div className="card empty"><h3>No exact matches found</h3><p>Nothing in the current listings fits every filter. Try raising the budget, choosing a different or no location, or lowering the number of bedrooms.</p><Button onClick={reset}>Reset filters</Button></div>}
+        : <div className="card empty"><h3>No exact matches found</h3><p>Try raising the budget or removing a filter.</p><Button onClick={reset}>Reset filters</Button></div>}
     </div></section>
   );
 }

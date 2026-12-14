@@ -67,7 +67,7 @@ export function LocationPicker({ area, value, onChange }: { area: string; value:
   return (
     <div>
       <div ref={el} role="application" aria-label="Map: click to place the property pin" style={{ height: 300, width: "100%", borderRadius: 12, overflow: "hidden", zIndex: 0 }} />
-      <p className="muted" role="status">{note || (value ? `Pin set at ${value.lat.toFixed(5)}, ${value.lng.toFixed(5)}. Drag it or click elsewhere to move it.` : "Click the map to place the exact pin. If you skip this, the middle of the chosen area is used.")}</p>
+      <p className="muted" role="status">{note || (value ? `Pin set. Drag or click to move it.` : "Click the map to place the pin, or the area centre is used.")}</p>
     </div>
   );
 }

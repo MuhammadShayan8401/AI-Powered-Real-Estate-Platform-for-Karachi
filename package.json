@@ -9,19 +9,12 @@
     "test:integration": "vitest run"
   },
   "dependencies": {
-<<<<<<< HEAD
     "@fontsource/hanken-grotesk": "^5.3.1",
     "@fontsource/newsreader": "^5.3.1",
     "@fontsource/noto-nastaliq-urdu": "^5.1.0",
     "framer-motion": "^15.0.2",
     "leaflet": "^1.9.4",
     "leaflet.markercluster": "^1.5.3",
-=======
-    "@fontsource/instrument-serif": "^5.1.0",
-    "@fontsource/inter": "^5.1.0",
-    "@fontsource/noto-nastaliq-urdu": "^5.1.0",
-    "leaflet": "^1.9.4",
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
     "lucide-react": "^0.460.0",
     "next": "16.4.6",
     "react": "19.3.0",
@@ -32,10 +25,7 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
     "@types/leaflet": "^1.9.12",
-<<<<<<< HEAD
     "@types/leaflet.markercluster": "^1.5.6",
-=======
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -46,8 +36,4 @@
   "engines": {
     "node": ">=22"
   }
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31

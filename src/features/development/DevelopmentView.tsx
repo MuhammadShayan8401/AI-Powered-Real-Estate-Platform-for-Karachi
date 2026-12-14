@@ -16,7 +16,7 @@ export function DevelopmentView() {
   const projects = DEV_PROJECTS.filter((p) => p.area === area && cats.includes(p.category));
   return (
     <section className="section section--top"><div className="wrap">
-      <div className="notice notice--demo" role="note"><strong>Data status:</strong> no specific government or private project is listed, because none has been verified yet. Projects will be shown only with a cited public source. The scores below come from an illustrative weighting model.</div>
+      <div className="notice notice--demo" role="note">No verified projects are listed yet. Scores are illustrative.</div>
       <div className="legend" aria-label="Evidence labels"><Tag tone="good">Verified</Tag> confirmed by an official source <Tag>Sourced</Tag> reported, with a link <Tag tone="warn">Illustrative</Tag> example for the model only</div>
       <div className="layout-aside">
         <div className="card form-card">
@@ -30,10 +30,10 @@ export function DevelopmentView() {
           <div className="card"><h3 className="h3">Illustrative impact by category · {area}</h3>
             {cats.length ? <BarList rows={cats.map((c) => [c, score(c)])} format={(v) => `${v.toFixed(1)} / 10`} max={10} /> : <p className="muted">Select a category.</p>}
           </div>
-          <div className="card"><h3 className="h3">What each category can mean for property</h3><ul className="plain-list">{cats.map((c) => <li key={c}><strong>{c}.</strong> {CATEGORY_NOTES[c]}</li>)}</ul></div>
+          <div className="card"><h3 className="h3">What each category means</h3><ul className="plain-list">{cats.map((c) => <li key={c}><strong>{c}.</strong> {CATEGORY_NOTES[c]}</li>)}</ul></div>
           <div className="card"><h3 className="h3">Project timeline</h3>
             {projects.length ? <ol className="timeline">{projects.map((p) => <li key={p.id}><Tag tone={p.status === "Verified" ? "good" : "neutral"}>{p.status}</Tag> {p.name} <a href={p.sourceUrl}>source</a></li>)}</ol>
-              : <p className="muted">No verified or sourced projects for {area} yet. A verified entry will appear here as Planned → Under construction → Completed, each with its source.</p>}
+              : <p className="muted">No verified projects for {area} yet.</p>}
           </div>
         </div>
       </div>

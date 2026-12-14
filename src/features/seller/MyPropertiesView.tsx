@@ -6,10 +6,7 @@ import { StatCard } from "@/components/cards/StatCard";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { Notice } from "@/components/ui/Notice";
-<<<<<<< HEAD
 import { SkeletonCards } from "@/components/ui/Skeleton";
-=======
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useListings, type ListingFields } from "@/hooks/useListings";
@@ -42,17 +39,13 @@ export function MyPropertiesView() {
     <div>
       <div className="mp-head"><h2 className="h3">My Properties</h2><Button variant="accent" href="/post-property">Post an Ad</Button></div>
       {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
-      <Notice>{API_ENABLED ? "An administrator approves each listing before it appears in search." : "Local frontend demo: these listings live only in this browser. An admin approves them before they appear in search."}</Notice>
+      <Notice>{API_ENABLED ? "Listings appear in search after admin approval." : "Demo: listings stay in this browser until an admin approves them."}</Notice>
       <div className="grid grid--stats-sm">
         <StatCard label="Total submitted" value={mine.length} /><StatCard label="Pending approval" value={count("Pending Approval")} /><StatCard label="Approved" value={count("Approved")} />
         <StatCard label="Rejected" value={count("Rejected")} /><StatCard label="Sold / Rented" value={count("Sold", "Rented")} /><StatCard label="Drafts" value={count("Draft")} />
       </div>
-<<<<<<< HEAD
       {!ready ? <SkeletonCards count={3} /> : mine.length === 0 ? (
-=======
-      {!ready ? <div className="card empty" aria-busy="true">Loading…</div> : mine.length === 0 ? (
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
-        <div className="card empty"><h3>You have not posted any properties yet</h3><p>Add a listing and an admin will review it before it appears in search.</p><Button variant="accent" href="/post-property">Post your first ad</Button></div>
+        <div className="card empty"><h3>You have not posted any properties yet</h3><p>An admin reviews it before it appears in search.</p><Button variant="accent" href="/post-property">Post your first ad</Button></div>
       ) : (
         <div className="grid grid--cards">{mine.map((l) => (
           <PropertyCard key={l.id} property={listingToProperty(l)} showSave={false} badge={<StatusBadge status={l.status} />} actions={<Link className="btn btn--outline btn--sm" href={`/property/${l.id}`}>View</Link>}

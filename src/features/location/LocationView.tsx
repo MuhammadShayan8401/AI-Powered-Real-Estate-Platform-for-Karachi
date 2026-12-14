@@ -18,7 +18,7 @@ export function LocationView({ initialArea }: { initialArea: string }) {
   const best = entries.reduce((m, e) => (e[1] > m[1] ? e : m)), weakest = entries.reduce((m, e) => (e[1] < m[1] ? e : m));
   return (
     <section className="section section--top"><div className="wrap">
-      <Notice>Illustrative scores. Safety, flood and utility data are intentionally not shown until verified sources are connected.</Notice>
+      <Notice>Illustrative scores from sample data.</Notice>
       <div className="layout-aside">
         <div className="card">
           <Select label="Neighbourhood" value={name} onChange={(e) => setName(e.target.value)} options={AREA_NAMES} />
@@ -30,7 +30,7 @@ export function LocationView({ initialArea }: { initialArea: string }) {
           <div className="map" role="img" aria-label="Stylised, not-to-scale map of Karachi areas">
             {AREAS.map((x) => { const [l, t] = MAP_POS[x.name]; return <button key={x.name} className={`map__pin ${x.name === name ? "is-on" : ""}`} style={{ left: `${l}%`, top: `${t}%` }} onClick={() => setName(x.name)}>{x.name}</button>; })}
           </div>
-          <p className="muted">Stylised illustration, not to scale. Select a pin to change area.</p>
+          <p className="muted">Select a pin to change area.</p>
           <div className="grid grid--rings">{entries.map(([f, v]) => <div className="card center" key={f}><ScoreRing value={v} label={f} size={110} /></div>)}</div>
         </div>
       </div>

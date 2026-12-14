@@ -39,7 +39,7 @@ export function ListingModeration({ actor }: { actor: Actor }) {
 
   return (
     <div>
-      {!API_ENABLED && <Notice>Local simulation: moderation changes only this browser's demo storage. It is not a real multi-user system.</Notice>}
+      {!API_ENABLED && <Notice>Demo: changes stay in this browser.</Notice>}
       {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
       <div className="toolbar">
         <div className="chips" role="group" aria-label="Seller listings view">

@@ -20,7 +20,7 @@ export function AreaOutlook({ area }: { area: string }) {
     <section className="card outlook" aria-labelledby="outlook-title">
       <div className="eyebrow">{profile.name}</div>
       <h2 id="outlook-title" className="h3 outlook__title">Area Outlook &amp; Future Forecast</h2>
-      <Notice>Illustrative sample data and scenarios, not verified market prices. Forecasts are not guaranteed future prices.</Notice>
+      <Notice>Illustrative sample data, not market prices.</Notice>
       <div className="grid grid--stats-sm">
         <StatCard label="Indicative area rate (sample)" value={`${formatPkr(data.ratePerSqYd)}`} note="per sq yd" />
         {horizons.map((h) => <StatCard key={h.years} label={`${h.years}-year outlook`} value={formatPkr(h.base)} note={`Range ${formatPkr(h.low)} – ${formatPkr(h.high)} per sq yd`} />)}
@@ -34,7 +34,7 @@ export function AreaOutlook({ area }: { area: string }) {
       </div>
       <h3 className="h3">Development outlook</h3>
       {projects.length ? <ul className="plain-list">{projects.map((p) => <li key={p.id}><Tag>{p.status}</Tag> {p.name} <a href={p.sourceUrl}>source</a></li>)}</ul>
-        : <p className="muted">No verified or sourced development projects are on record for {profile.name}, so none are listed. Roads, transit and utilities can shape demand; see the <Link href="/development">development page</Link> for how each category is weighed.</p>}
+        : <p className="muted">No verified development projects for {profile.name}. See the <Link href="/development">development page</Link>.</p>}
       <p className="muted">Timeframe: 1, 3 and 5 years. <Link href="/forecast">Try your own numbers in the Forecast tool.</Link></p>
     </section>
   );

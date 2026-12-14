@@ -7,10 +7,10 @@ export const DEV_CATEGORIES: DevCategory[] = ["Roads", "Transport", "Urban expan
 export const CATEGORY_WEIGHT: Record<DevCategory, number> = { Roads: 0.8, Transport: 1, "Urban expansion": 0.9, Utilities: 0.6 };
 
 export const CATEGORY_NOTES: Record<DevCategory, string> = {
-  Roads: "Better road links usually shorten commutes and can raise demand for nearby homes.",
-  Transport: "Mass-transit access is commonly associated with stronger rental demand near stations.",
-  "Urban expansion": "New residential supply can add choice but may soften prices in the short term.",
-  Utilities: "Reliable water, power and gas make an area easier to live in and to finance.",
+  Roads: "Shorter commutes, higher demand.",
+  Transport: "Stronger rental demand near stations.",
+  "Urban expansion": "More choice, softer short-term prices.",
+  Utilities: "Easier to live in and to finance.",
 };
 
 /**

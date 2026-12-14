@@ -71,22 +71,14 @@ export function AuthForm({ mode, next }: { mode: Mode; next?: string }) {
         </Field>
         {signup && <>
           <Field label="Confirm password" error={errors.confirm}><input className="control" type="password" value={v.confirm} autoComplete="new-password" onChange={(e) => { setV({ ...v, confirm: e.target.value }); clear("confirm"); }} /></Field>
-<<<<<<< HEAD
           <label className="check"><input type="checkbox" checked={v.terms} onChange={(e) => { setV({ ...v, terms: e.target.checked }); clear("terms"); }} /> I accept the <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>.</label>
-=======
-          <label className="check"><input type="checkbox" checked={v.terms} onChange={(e) => { setV({ ...v, terms: e.target.checked }); clear("terms"); }} /> I accept the Terms and Privacy Policy.</label>
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
           {errors.terms && <span className="field__error" role="alert">{errors.terms}</span>}
         </>}
         <Button variant="accent" full disabled={busy}>{busy ? "Please wait…" : signup ? "Create account" : "Log in"}</Button>
         {message && <Notice tone={message.tone}>{message.text}</Notice>}
         {!signup && <Link className="link-btn" href="/forgot-password">Forgot password?</Link>}
         <p className="muted">{signup ? <>Already have an account? <Link href={`/login${query}`}>Log in</Link></> : <>New here? <Link href={`/signup${query}`}>Create an account</Link></>}</p>
-<<<<<<< HEAD
         <small className="muted">{API_ENABLED ? "One account lets you browse, save, use the tools and post ads. Your password is sent over HTTPS and stored only as a bcrypt hash." : "Demo only: no backend, and your password is never stored or sent. One account lets you browse, save, use the tools and post ads."}</small>
-=======
-        <small className="muted">{API_ENABLED ? "One account lets you browse, save, use the AI tools and post ads. Your password is sent over HTTPS and stored only as a bcrypt hash." : "Demo only: no backend, and your password is never stored or sent. One account lets you browse, save, use the AI tools and post ads."}</small>
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
       </form>
     </AuthShell>
   );

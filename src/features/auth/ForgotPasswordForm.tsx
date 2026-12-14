@@ -31,20 +31,17 @@ export function ForgotPasswordForm() {
         {sentTo ? <>
           <MailCheck size={36} aria-hidden="true" className="auth__icon" />
           <h1>Check your <em>inbox</em></h1>
-          <Notice tone="success">Demo confirmation: no email was actually sent, because this frontend has no email service. In a live version, reset instructions would be sent to <strong>{sentTo}</strong>.</Notice>
-          <p className="muted">Nothing about your password is shown or stored here. If you registered this address, a real service would send a private, time-limited link.</p>
-<<<<<<< HEAD
+          <Notice tone="success">Demo: no email was sent to <strong>{sentTo}</strong>.</Notice>
+          <p className="muted">A real service would send a time-limited link.</p>
           <Button variant="accent" href="/reset-password">Continue to reset page (demo)</Button>
-=======
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
           <Button variant="outline" href="/login">Back to login</Button>
         </> : <form className="auth__form auth__form--inner" onSubmit={submit} noValidate>
           <h1>Forgot your <em>password?</em></h1>
-          <p className="lead">Enter the email you registered with and we will send reset instructions.</p>
+          <p className="lead">Enter your email to get a reset link.</p>
           <Input label="Email" type="email" value={email} autoComplete="email" onChange={(e) => { setEmail(e.target.value); setError(""); }} error={error} />
           {failure && <Notice tone="error">{failure}</Notice>}
           <Button variant="accent" full disabled={loading}>{loading ? "Sending…" : "Send Reset Instructions"}</Button>
-          <Notice>Demo only: this simulates the request. No email is sent and no reset token is created or stored.</Notice>
+          <Notice>Demo only: no email is sent.</Notice>
           <Link className="link-btn" href="/login">Back to Login</Link>
         </form>}
       </div>

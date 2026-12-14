@@ -117,7 +117,6 @@ tbody th { position: sticky; left: 0; background: var(--white); } td.is-best { b
   .chat-widget { right: 0; left: 0; bottom: 0; width: 100%; height: 86vh; border-radius: var(--radius-card) var(--radius-card) 0 0; z-index: 80; }
   .chat-fab.is-open { display: none; } .segmented { width: 100%; } .segmented__tab { flex: 1; padding: 0 10px; font-size: 14px; }
 }
-<<<<<<< HEAD
 
 /* Text pages (About, Terms, Privacy) */
 .prose { display: grid; gap: 28px; }
@@ -185,5 +184,7 @@ tbody th { position: sticky; left: 0; background: var(--white); } td.is-best { b
   .chat-widget { height: 86vh; height: 86dvh; }
   .chat__chips { max-height: 132px; }
 }
-=======
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
+
+/* Footer legal row: links sit inline with the copyright line (".footer a" made them block-level) */
+.footer__legal a { display: inline; padding: 0; }
+@media (max-width: 900px) { .footer__legal a { display: inline-block; padding: 10px 6px; } }

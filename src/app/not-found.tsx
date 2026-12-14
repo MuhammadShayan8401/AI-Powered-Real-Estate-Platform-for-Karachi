@@ -10,7 +10,7 @@ export default function NotFound() {
   return (<>
     <Navbar />
     <main id="main">
-      <PageHeader eyebrow="Error 404" title={<>We could not find <em>that page</em></>} intro="The link may be broken or the page may have moved." />
+      <PageHeader eyebrow="Error 404" title={<>We could not find <em>that page</em></>} intro="The link may be broken." />
       <section className="section section--top">
         <div className="wrap wrap--narrow" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
           <Button variant="accent" href="/">Back to home</Button>

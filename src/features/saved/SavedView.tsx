@@ -3,23 +3,17 @@ import Link from "next/link";
 import { useState } from "react";
 import { X } from "lucide-react";
 import { useProperties } from "@/hooks/useProperties";
-<<<<<<< HEAD
 import type { Property, PropertyId } from "@/types";
 import { formatMoney, formatPkr } from "@/lib/format";
 import { getArea, averageScore } from "@/data/areas";
 import { sqFtEquivalent } from "@/data/properties";
 import { estimateValue } from "@/lib/valuation";
 import { Tag, verdictTone } from "@/components/ui/Tag";
-=======
-import type { PropertyId } from "@/types";
-import { formatMoney } from "@/lib/format";
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
 import { useSavedProperties } from "@/hooks/useSavedProperties";
 import { PropertyCard } from "@/components/cards/PropertyCard";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { Notice } from "@/components/ui/Notice";
-<<<<<<< HEAD
 import { SkeletonCards } from "@/components/ui/Skeleton";
 import { API_ENABLED } from "@/lib/api";
 
@@ -31,10 +25,6 @@ function quickCheck(p: Property) {
   return estimateValue({ area: p.area, type: p.type, size: apartment ? sqft : sqft / 9, beds: p.beds, condition: "Good", amenities: 0, asking: p.price });
 }
 
-=======
-import { API_ENABLED } from "@/lib/api";
-
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
 export function SavedView() {
   const { saved, toggle, ready } = useSavedProperties();
   const { properties: PROPERTIES } = useProperties();
@@ -48,17 +38,13 @@ export function SavedView() {
   const remove = (id: PropertyId) => { toggle(id); setPicked((s) => s.filter((x) => x !== id)); };
   return (
     <section className="section section--top"><div className="wrap">
-      <Notice>{API_ENABLED ? "Your saved list is stored in your Aashiana account, so it follows you across devices." : "Your saved list is kept in this browser (localStorage)."}</Notice>
+      <Notice>{API_ENABLED ? "Saved to your account." : "Saved in this browser."}</Notice>
       <div className="toolbar">
         <input className="control control--pill" aria-label="Search saved properties" placeholder="Search saved homes…" value={q} onChange={(e) => setQ(e.target.value)} />
         <div className="chips">{["All", "House", "Apartment", "Plot"].map((t) => <button key={t} className={`chip ${type === t ? "is-on" : ""}`} aria-pressed={type === t} onClick={() => setType(t)}>{t}</button>)}</div>
         <Button variant="accent" disabled={picked.length < 2} onClick={() => setOpen(true)}>Compare ({picked.length}/3)</Button>
       </div>
-<<<<<<< HEAD
       {!ready ? <SkeletonCards count={3} /> : list.length ? (
-=======
-      {!ready ? null : list.length ? (
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
         <div className="grid grid--cards">{list.map((p, i) => (
           <PropertyCard key={p.id} priority={i < 2} property={p} actions={<div className="card-actions">
             <button className={`btn btn--sm ${picked.includes(p.id) ? "btn--accent" : "btn--outline"}`} aria-pressed={picked.includes(p.id)} onClick={() => pick(p.id)}>{picked.includes(p.id) ? "Selected" : "Compare"}</button>
@@ -69,14 +55,9 @@ export function SavedView() {
         <div className="table-scroll"><table>
           <thead><tr><th scope="col"><span className="sr-only">Property</span></th>{compare.map((p) => <th scope="col" key={p.id}>{p.title}</th>)}</tr></thead>
           <tbody>
-<<<<<<< HEAD
             {([["Area", (p) => p.area], ["Price", (p) => formatMoney(p.price) + (p.mode === "Rent" ? "/mo" : "")], ["Size", (p) => `${p.size} ${p.unit}`], ["Bedrooms", (p) => (p.beds ? String(p.beds) : "—")], ["Bathrooms", (p) => (p.baths ? String(p.baths) : "—")], ["Location score", (p) => `${averageScore(getArea(p.area)).toFixed(1)} / 10`], ["Estimated fair range", (p) => { const r = quickCheck(p); return r ? `${formatMoney(r.low)} – ${formatMoney(r.high)}` : "—"; }]] as [string, (p: (typeof compare)[number]) => string][])
               .map(([label, f]) => <tr key={label}><th scope="row">{label}</th>{compare.map((p) => <td key={p.id}>{f(p)}</td>)}</tr>)}
             <tr><th scope="row">Price check</th>{compare.map((p) => { const r = quickCheck(p); return <td key={p.id}>{r?.verdict ? <><Tag tone={verdictTone(r.verdict)}>{r.verdict}</Tag><br /><small className="muted">asking {formatPkr(p.price)}</small></> : "—"}</td>; })}</tr>
-=======
-            {([["Area", (p) => p.area], ["Price", (p) => formatMoney(p.price) + (p.mode === "Rent" ? "/mo" : "")], ["Size", (p) => `${p.size} ${p.unit}`], ["Bedrooms", (p) => (p.beds ? String(p.beds) : "—")], ["Bathrooms", (p) => (p.baths ? String(p.baths) : "—")]] as [string, (p: (typeof compare)[number]) => string][])
-              .map(([label, f]) => <tr key={label}><th scope="row">{label}</th>{compare.map((p) => <td key={p.id}>{f(p)}</td>)}</tr>)}
->>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
           </tbody>
         </table></div>
       </Modal>
