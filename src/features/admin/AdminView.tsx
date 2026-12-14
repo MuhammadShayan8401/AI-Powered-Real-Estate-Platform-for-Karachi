@@ -13,6 +13,8 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useAdminSession } from "@/hooks/useAdminSession";
 import { useListings } from "@/hooks/useListings";
+import { useAdminApi } from "@/hooks/useAdminApi";
+import { API_ENABLED } from "@/lib/api";
 import { ListingModeration } from "./ListingModeration";
 import { Tag } from "@/components/ui/Tag";
 
@@ -31,7 +33,9 @@ function AdminPanel() {
   const router = useRouter();
   const { admin: user, logout: endSession } = useAdminSession();
   const logout = () => { endSession(); router.replace("/admin/login"); };
-  const { listings: sellerListings } = useListings();
+  const { listings: sellerListings } = useListings("admin");
+  const adm = useAdminApi();
+  const [adminMsg, setAdminMsg] = useState("");
   const [listingView, setListingView] = useState<"seller" | "sample">("seller");
   const [section, setSection] = useState<Section>("Overview");
   const [q, setQ] = useState("");
@@ -50,19 +54,23 @@ function AdminPanel() {
       </aside>
       <main className="admin__main">
         <h1>{section}</h1>
-        <Notice>Demo admin with sample records. No backend is connected, so changes are not saved.</Notice>
+        {API_ENABLED ? <Notice>Connected to the live API. Users, listings and moderation are real; valuation, report and data-quality panels stay sample data until the AI sprints.</Notice> : <Notice>Demo admin with sample records. No backend is connected, so changes are not saved.</Notice>}
+        {API_ENABLED && adm.error && <Notice tone="error">{adm.error}</Notice>}
+        {adminMsg && <Notice tone="error">{adminMsg}</Notice>}
         {section === "Overview" && <>
-          <div className="grid grid--stats-sm"><StatCard label="Users" value={ADMIN_USERS.length} /><StatCard label="Sample listings" value={PROPERTIES.length} /><StatCard label="Seller listings" value={sellerListings.length} /><StatCard label="Pending approval" value={sellerListings.filter((l) => l.status === "Pending Approval").length} /><StatCard label="Valuations run" value={128} note="sample" /><StatCard label="Data issues" value={7} note="sample" /></div>
+          <div className="grid grid--stats-sm"><StatCard label="Users" value={API_ENABLED ? adm.stats?.users ?? 0 : ADMIN_USERS.length} /><StatCard label="Sample listings" value={API_ENABLED ? adm.stats?.sampleProperties ?? 0 : PROPERTIES.length} /><StatCard label="Seller listings" value={sellerListings.length} /><StatCard label="Pending approval" value={sellerListings.filter((l) => l.status === "Pending Approval").length} /><StatCard label="Valuations run" value={128} note="sample" /><StatCard label="Data issues" value={7} note="sample" /></div>
           <div className="grid grid--two">
             <div className="card"><h3 className="h3">Valuations per month (sample)</h3><LineChart labels={MONTHLY_VALUATIONS.labels} series={[{ name: "Valuations", values: MONTHLY_VALUATIONS.values, color: "var(--terracotta)" }]} format={(v) => String(Math.round(v))} /></div>
             <div className="card"><h3 className="h3">Listing sources (sample)</h3><BarList rows={LISTING_SOURCES.map((s) => [s.label, s.value])} format={(v) => `${v}%`} max={100} /></div>
           </div></>}
-        {section === "Users" && <div className="card table-card"><div className="toolbar">{search}<div className="chips">{["All", "Active", "Pending", "Suspended"].map((s) => <button key={s} className={`chip ${status === s ? "is-on" : ""}`} onClick={() => setStatus(s)}>{s}</button>)}</div></div>
+        {section === "Users" && API_ENABLED && <div className="card table-card"><div className="table-scroll"><table><thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead><tbody>{adm.users.map((u) => <tr key={u.id}><td>{u.name}</td><td>{u.email}</td><td>{u.role}</td><td><Tag tone={u.isActive ? "good" : "bad"}>{u.isActive ? "Active" : "Suspended"}</Tag></td><td><button className="btn btn--outline btn--sm" onClick={async () => setAdminMsg(await adm.setActive(u.id, !u.isActive))}>{u.isActive ? "Suspend" : "Reactivate"}</button></td></tr>)}</tbody></table></div></div>}
+        {section === "Users" && !API_ENABLED && <div className="card table-card"><div className="toolbar">{search}<div className="chips">{["All", "Active", "Pending", "Suspended"].map((s) => <button key={s} className={`chip ${status === s ? "is-on" : ""}`} onClick={() => setStatus(s)}>{s}</button>)}</div></div>
           <div className="table-scroll"><table><thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Status</th></tr></thead><tbody>{users.map((u) => <tr key={u.id}><td>{u.name}</td><td>{u.email}</td><td>{u.role}</td><td><Tag tone={u.status === "Active" ? "good" : u.status === "Pending" ? "warn" : "bad"}>{u.status}</Tag></td></tr>)}</tbody></table></div></div>}
         {section === "Listings" && <>
           <div className="chips" role="group" aria-label="Listing source"><button className={`chip ${listingView === "seller" ? "is-on" : ""}`} aria-pressed={listingView === "seller"} onClick={() => setListingView("seller")}>Seller submissions</button><button className={`chip ${listingView === "sample" ? "is-on" : ""}`} aria-pressed={listingView === "sample"} onClick={() => setListingView("sample")}>Sample listings</button></div>
           {listingView === "seller" && user && <ListingModeration actor={{ email: user.email, role: "Admin" }} />}
-          {listingView === "sample" && <div className="card table-card"><div className="toolbar">{search}</div>
+          {listingView === "sample" && API_ENABLED && <div className="card table-card"><div className="toolbar">{search}</div><div className="table-scroll"><table><thead><tr><th scope="col">Title</th><th scope="col">Area</th><th scope="col">Price</th><th scope="col">Status</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead><tbody>{adm.all.filter((p) => p.isSample && `${p.title} ${p.area}`.toLowerCase().includes(q.toLowerCase())).map((p) => <tr key={p.id}><td>{p.title}</td><td>{p.area}</td><td>{formatMoney(p.price)}{p.mode === "Rent" ? "/mo" : ""}</td><td>{p.status}</td><td><button className="btn btn--outline btn--sm" onClick={async () => setAdminMsg(await adm.removeProperty(p.id))}>Remove</button></td></tr>)}</tbody></table></div></div>}
+          {listingView === "sample" && !API_ENABLED && <div className="card table-card"><div className="toolbar">{search}</div>
           <div className="table-scroll"><table><thead><tr><th scope="col">Title</th><th scope="col">Area</th><th scope="col">Price</th><th scope="col">Mode</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead><tbody>{listings.map((p) => <tr key={p.id}><td>{p.title}</td><td>{p.area}</td><td>{formatMoney(p.price)}</td><td>{p.mode}</td><td><button className="btn btn--outline btn--sm" onClick={() => setRemoved((r) => [...r, p.id])}>Remove</button></td></tr>)}</tbody></table></div></div>}</>}
         {section === "Valuations" && <div className="card table-card"><div className="table-scroll"><table><thead><tr><th scope="col">Area</th><th scope="col">Type</th><th scope="col">Estimate</th><th scope="col">Verdict</th></tr></thead><tbody>{ADMIN_VALUATIONS.map((r, i) => <tr key={i}><td>{r.area}</td><td>{r.type}</td><td>{r.estimate}</td><td>{r.verdict}</td></tr>)}</tbody></table></div></div>}
         {section === "Reports" && <div className="card"><h3 className="h3">Reports</h3><ul className="plain-list"><li>Monthly valuation summary</li><li>Model accuracy: MAE, RMSE and MAPE against the area-average baseline</li><li>Listing coverage by area</li></ul><p className="muted">Report export needs the backend and is not implemented here.</p></div>}

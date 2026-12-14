@@ -1,4 +1,4 @@
-import type { Property } from "@/types";
+import type { Property, SizeUnit } from "@/types";
 
 // ILLUSTRATIVE SAMPLE LISTINGS. Photographs are supplied by the project owner; prices are invented examples.
 export const PROPERTIES: Property[] = [
@@ -12,4 +12,7 @@ export const PROPERTIES: Property[] = [
 ];
 
 export const getProperty = (id: number): Property | undefined => PROPERTIES.find((p) => p.id === id);
-export const sqFtEquivalent = (p: Property): number => (p.unit === "sq yd" ? p.size * 9 : p.size);
+/** Karachi conventions: 1 sq yd = 9 sq ft, 1 marla = 272.25 sq ft, 1 kanal = 20 marla. */
+export const SQFT_PER_UNIT: Record<SizeUnit, number> = { "sq ft": 1, "sq yd": 9, marla: 272.25, kanal: 5445 };
+export const SIZE_UNITS = Object.keys(SQFT_PER_UNIT) as SizeUnit[];
+export const sqFtEquivalent = (p: Property): number => p.size * (SQFT_PER_UNIT[p.unit] ?? 1);

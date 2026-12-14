@@ -1,0 +1,20 @@
+# Local full stack: PostgreSQL (+PostGIS image for Sprint 7) and the FastAPI backend.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment: { POSTGRES_USER: aashiana, POSTGRES_PASSWORD: aashiana, POSTGRES_DB: aashiana }
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U aashiana"], interval: 5s, retries: 10 }
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+asyncpg://aashiana:aashiana@db:5432/aashiana
+      JWT_SECRET: local-dev-secret-change-me
+      CORS_ORIGINS: http://localhost:3000
+    volumes: [uploads:/srv/uploads]
+    ports: ["8000:8000"]
+    depends_on: { db: { condition: service_healthy } }
+volumes:
+  pgdata:
+  uploads:

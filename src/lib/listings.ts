@@ -18,7 +18,7 @@ export function sanitizeListings(raw: unknown): UserListing[] {
     const s = r.seller as Record<string, unknown> | undefined;
     if (!isStr(r.id) || !r.id.startsWith(USER_ID_PREFIX) || seen.has(r.id)) continue;
     if (!oneOf(r.status, LISTING_STATUSES) || !isStr(r.ownerEmail) || !isStr(r.title) || !oneOf(r.area, AREA_NAMES)) continue;
-    if (!oneOf(r.type, ["House", "Apartment", "Plot"] as const) || !oneOf(r.mode, ["Buy", "Rent"] as const) || !oneOf(r.unit, ["sq ft", "sq yd"] as const)) continue;
+    if (!oneOf(r.type, ["House", "Apartment", "Plot"] as const) || !oneOf(r.mode, ["Buy", "Rent"] as const) || !oneOf(r.unit, ["sq ft", "sq yd", "marla", "kanal"] as const)) continue;
     if (!isNum(r.price) || !isNum(r.size) || !s || !isStr(s.name)) continue;
     seen.add(r.id);
     out.push({
@@ -50,7 +50,7 @@ export function listingToProperty(l: UserListing): Property {
   return {
     id: l.id, title: l.title, area: l.area, type: l.type, mode: l.mode, price: l.price, beds: l.beds, baths: l.baths, size: l.size, unit: l.unit,
     image: l.images[0] ?? "", alt: `${l.title} in ${l.area}`, source: "user", description: l.description, address: l.address, landmark: l.landmark,
-    parking: l.parking, furnished: l.furnished, images: l.images, seller: l.seller, status: l.status, postedAt: l.submittedAt ?? l.createdAt,
+    parking: l.parking, furnished: l.furnished, images: l.images, seller: l.seller, status: l.status, postedAt: l.submittedAt ?? l.createdAt, latitude: l.latitude, longitude: l.longitude,
   };
 }
 

@@ -15,11 +15,12 @@ import { StatCard } from "@/components/cards/StatCard";
 import { Input } from "@/components/forms/Field";
 import { Button } from "@/components/ui/Button";
 import { Notice } from "@/components/ui/Notice";
+import { API_ENABLED, api } from "@/lib/api";
 
 type Tab = "Overview" | "My Properties" | "Saved" | "History" | "Notifications" | "Settings";
 const GUEST: UserProfile = { name: "Demo User", email: "demo@example.com", role: "User" };
 const NOTICES: Record<string, string> = { submitted: "Your listing was submitted and is now Pending Approval. It will appear in search after an admin approves it.", draft: "Draft saved. You can finish and submit it from My Properties." };
-const NOTIFICATIONS = ["Sample: a saved property was updated.", "Sample: your price check was completed.", "Welcome! Explore the AI tools from the navigation bar."];
+const NOTIFICATIONS = ["Sample: a saved property was updated.", "Sample: your price check was completed.", "Welcome! Explore the tools from the navigation bar."];
 
 export function DashboardView({ initialTab, notice }: { initialTab?: string; notice?: string }) {
   const { user: session, logout } = useCurrentUser();
@@ -41,12 +42,14 @@ export function DashboardView({ initialTab, notice }: { initialTab?: string; not
     e.preventDefault();
     if (form.name.trim().length < 2) { setMsg({ tone: "error", text: "Enter your name." }); return; }
     if (!isEmail(form.email)) { setMsg({ tone: "error", text: "Enter a valid email address." }); return; }
-    setUser(form); setDraft(null); setMsg({ tone: "success", text: "Settings saved in this browser." });
+    setUser(form); setDraft(null);
+    if (API_ENABLED) { void api("/api/users/me", { method: "PATCH", body: { name: form.name.trim(), phone: form.phone ?? "" }, who: "user" }).then(() => setMsg({ tone: "success", text: "Settings saved to your account." })).catch(() => setMsg({ tone: "error", text: "Could not save to the server. Try again." })); return; }
+    setMsg({ tone: "success", text: "Settings saved in this browser." });
   };
 
   return (
     <section className="section section--top"><div className="wrap">
-      <Notice>Demo account stored only in this browser. No backend is connected.</Notice>
+      {!API_ENABLED && <Notice>Demo account stored only in this browser. No backend is connected.</Notice>}
       {notice && NOTICES[notice] && <Notice tone="success">{NOTICES[notice]}</Notice>}
       <div className="profile"><span className="avatar" aria-hidden="true">{user.name.charAt(0).toUpperCase()}</span><div><strong>{user.name}</strong><div className="muted">{user.email}</div></div>{session && <div className="profile__actions"><Button variant="accent" small href="/post-property">Post an Ad</Button><Button variant="outline" small onClick={logout}>Log out</Button></div>}</div>
       <div className="chips" role="tablist" aria-label="Dashboard sections">{TABS.map((t) => <button key={t} role="tab" aria-selected={tab === t} className={`chip ${tab === t ? "is-on" : ""}`} onClick={() => setTab(t)}>{t}</button>)}</div>
@@ -67,7 +70,7 @@ export function DashboardView({ initialTab, notice }: { initialTab?: string; not
       {tab === "Notifications" && <div className="card"><ul className="plain-list">{NOTIFICATIONS.map((n) => <li key={n}>{n}</li>)}</ul></div>}
       {tab === "Settings" && <form className="card form-card form-card--narrow" onSubmit={save} noValidate>
         <Input label="Name" value={form.name} onChange={(e) => setDraft({ ...form, name: e.target.value })} />
-        <Input label="Email" type="email" value={form.email} onChange={(e) => setDraft({ ...form, email: e.target.value })} />
+        <Input label="Email" type="email" readOnly={API_ENABLED} hint={API_ENABLED ? "Your login email cannot be changed here." : undefined} value={form.email} onChange={(e) => setDraft({ ...form, email: e.target.value })} />
         <Input label="Phone (used when you post ads)" type="tel" value={form.phone ?? ""} onChange={(e) => setDraft({ ...form, phone: e.target.value })} />
         <Button variant="accent">Save settings</Button>
         {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}

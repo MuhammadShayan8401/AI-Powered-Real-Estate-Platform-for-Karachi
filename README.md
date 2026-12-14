@@ -1,4 +1,27 @@
-# آشیانہ (Aashiana) — Karachi Property Valuation & Location Intelligence (Frontend)
+# آشیانہ (Aashiana) — Karachi Property Valuation & Location Intelligence
+
+Next.js (App Router) + React + TypeScript frontend and a FastAPI + PostgreSQL backend (Phase 1 of the FYP blueprint).
+
+## Two ways to run
+
+**A. Full stack (backend connected)**
+```bash
+docker compose up --build                  # PostgreSQL + API on http://localhost:8000 (docs at /docs)
+cp .env.example .env.local                 # set NEXT_PUBLIC_API_URL=http://localhost:8000
+npm install && npm run dev                 # frontend on http://localhost:3000
+```
+Without Docker: `cd backend && python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && uvicorn app.main:app --reload` (SQLite unless `DATABASE_URL` points to PostgreSQL). Tests: `pytest -q` (set `TEST_DATABASE_URL` to also test on PostgreSQL).
+
+**Quick demo of the whole flow:** with the API running, `pip install httpx && python scripts/demo_walkthrough.py --lockout` runs sign-up, posting, admin approval, search, favourites, history, refresh tokens and rate limiting (28 checks). A 5-minute browser script is in `docs/DEMO.md`.
+
+**Frontend ↔ backend integration tests (need Node 22+):** with the API running, `npm run test:integration` renders the real sign-up, login, admin login, search, property page, save, draft, My Properties and moderation components against it (map widgets are stubbed).
+
+**B. Browser-only demo:** leave `NEXT_PUBLIC_API_URL` empty; the app runs on sample data in localStorage as before.
+
+**Staging:** deploy `render.yaml` on Render (API + PostgreSQL), import the repo on Vercel with `NEXT_PUBLIC_API_URL` = the Render URL, and set the API's `CORS_ORIGINS` to the Vercel URL. See `docs/PHASE1.md`. Change `ADMIN_PASSWORD`/`SELLER_PASSWORD` on any public deployment.
+
+---
+(Sections below describe the original frontend demo; "localStorage" / "no backend" applies to mode B only.)
 
 A Next.js (App Router) + React + TypeScript frontend. It runs entirely on **sample data**; no backend or AI model is connected.
 

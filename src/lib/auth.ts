@@ -14,6 +14,12 @@ export function withIntent(path: string, intent: "save" | "contact", id: string 
  * Password-reset service seam. This frontend demo has no backend: it only simulates a request and never
  * creates, stores or returns a reset token. Replace the body with a real API call later.
  */
+export async function resetPassword(password: string): Promise<{ demo: true }> {
+  await new Promise((r) => setTimeout(r, 700));
+  if (password.length < 8) throw new Error("Password is too short.");
+  return { demo: true };
+}
+
 export async function requestPasswordReset(email: string): Promise<{ demo: true; email: string }> {
   await new Promise((r) => setTimeout(r, 900));
   if (!email) throw new Error("Email is required.");

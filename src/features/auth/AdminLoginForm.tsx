@@ -4,7 +4,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { isEmail } from "@/lib/format";
-import { loginAdmin } from "@/lib/adminSession";
+import { loginAdmin, loginAdminApi } from "@/lib/adminSession";
+import { API_ENABLED } from "@/lib/api";
 import { useAdminSession } from "@/hooks/useAdminSession";
 import { Field } from "@/components/forms/Field";
 import { Button } from "@/components/ui/Button";
@@ -22,13 +23,18 @@ export function AdminLoginForm() {
   const [done, setDone] = useState(false);
   useEffect(() => { if (ready && admin && !done) router.replace("/admin"); }, [ready, admin, done, router]);
 
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault(); setFailure("");
     const err: typeof errors = {};
     if (!isEmail(v.email)) err.email = "Enter a valid email address.";
     if (!v.password) err.password = "Enter your password.";
     setErrors(err);
     if (Object.keys(err).length) return;
+    if (API_ENABLED) {
+      const r = await loginAdminApi(v.email, v.password);
+      if (!r.ok) { setFailure(r.error); return; }
+      setDone(true); router.push("/admin"); return;
+    }
     if (!loginAdmin(v.email, v.password)) { setFailure("Incorrect administrator email or password."); return; }
     setDone(true); router.push("/admin");
   };
@@ -45,7 +51,7 @@ export function AdminLoginForm() {
         </Field>
         {failure && <Notice tone="error">{failure}</Notice>}
         <Button variant="accent" full>Sign in</Button>
-        <Notice>Frontend-only demonstration. This check runs in your browser and is not production-grade security.</Notice>
+        {!API_ENABLED && <Notice>Frontend-only demonstration. This check runs in your browser and is not production-grade security.</Notice>}
         <Link className="link-btn" href="/">Back to site</Link>
       </form>
     </AuthShell>

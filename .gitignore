@@ -4,3 +4,15 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .env*.local
+node_modules
+.next
+.env
+.env.local
+backend/.venv
+backend/*.db
+backend/.env
+__pycache__
+*.pyc
+*.tsbuildinfo
+backend/uploads
+backend/test_uploads

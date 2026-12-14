@@ -33,6 +33,7 @@ export function ForgotPasswordForm() {
           <h1>Check your <em>inbox</em></h1>
           <Notice tone="success">Demo confirmation: no email was actually sent, because this frontend has no email service. In a live version, reset instructions would be sent to <strong>{sentTo}</strong>.</Notice>
           <p className="muted">Nothing about your password is shown or stored here. If you registered this address, a real service would send a private, time-limited link.</p>
+          <Button variant="accent" href="/reset-password">Continue to reset page (demo)</Button>
           <Button variant="outline" href="/login">Back to login</Button>
         </> : <form className="auth__form auth__form--inner" onSubmit={submit} noValidate>
           <h1>Forgot your <em>password?</em></h1>

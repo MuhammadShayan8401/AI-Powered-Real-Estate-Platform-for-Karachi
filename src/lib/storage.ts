@@ -9,4 +9,4 @@ export function writeJson<T>(key: string, value: T): boolean {
 export function removeKey(key: string): void {
   try { window.localStorage.removeItem(key); window.dispatchEvent(new CustomEvent("aashiana-storage", { detail: key })); } catch { /* storage unavailable */ }
 }
-export const KEYS = { saved: "aashiana-saved", user: "aashiana-user", history: "aashiana-history", viewed: "aashiana-viewed", chat: "aashiana-chat", listings: "aashiana-listings" } as const;
+export const KEYS = { saved: "aashiana-saved", user: "aashiana-user", history: "aashiana-history", viewed: "aashiana-viewed", chat: "aashiana-chat", listings: "aashiana-listings", toolPrice: "aashiana-tool-price", toolForecast: "aashiana-tool-forecast", toolInvest: "aashiana-tool-invest" } as const;

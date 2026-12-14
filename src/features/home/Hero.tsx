@@ -1,8 +1,9 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { Search, Sparkles, SlidersHorizontal } from "lucide-react";
+import { Search, SlidersHorizontal } from "lucide-react";
 import { AREA_NAMES } from "@/data/areas";
 import { Select, Input } from "@/components/forms/Field";
 import { Button } from "@/components/ui/Button";
@@ -13,17 +14,12 @@ const EXAMPLE = "3 bedroom apartment in Gulshan under 3 crore for buying";
 
 export function Hero() {
   const router = useRouter();
-  const layer = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const layerY = useTransform(scrollY, [0, 700], [0, reduce ? 0 : 126]);
   const [mode, setMode] = useState<Mode>("smart");
   const [sentence, setSentence] = useState("");
   const [q, setQ] = useState({ area: "", type: "", mode: "Buy", max: "" });
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const onScroll = () => { if (layer.current) layer.current.style.transform = `translateY(${Math.min(window.scrollY, 700) * 0.18}px)`; };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const submitSmart = (e: FormEvent) => {
     e.preventDefault();
@@ -39,18 +35,18 @@ export function Hero() {
 
   return (
     <section className="hero">
-      <div className="hero__layer" ref={layer}>
+      <motion.div className="hero__layer" style={{ y: layerY }}>
         <Image src="/images/karachi-skyline-hero.webp" alt="Karachi coastline and skyline at sunset" fill priority sizes="100vw" />
-      </div>
+      </motion.div>
       <div className="hero__veil" />
-      <div className="wrap hero__content">
-        <div className="eyebrow">AI property valuation · Karachi</div>
-        <h1>Know what a home is <em>truly</em> worth.</h1>
-        <p>Check asking prices, score locations and see the outlook for Karachi neighbourhoods, explained in plain language.</p>
-        <div className="search-panel">
-          <Segmented<Mode> label="Search mode" value={mode} onChange={setMode} options={[{ value: "smart", label: "AI Smart Search", icon: <Sparkles size={15} aria-hidden="true" /> }, { value: "filter", label: "Filter Search", icon: <SlidersHorizontal size={15} aria-hidden="true" /> }]} />
+      <motion.div className="wrap hero__content" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } } }}>
+        <motion.div className="eyebrow" variants={{ hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}>Property valuation · Karachi</motion.div>
+        <motion.h1 variants={{ hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}>Know what a home is <em>truly</em> worth.</motion.h1>
+        <motion.p variants={{ hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}>Check asking prices, score locations and see the outlook for Karachi neighbourhoods, explained in plain language.</motion.p>
+        <motion.div className="search-panel" variants={{ hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}>
+          <Segmented<Mode> label="Search mode" value={mode} onChange={setMode} options={[{ value: "smart", label: "Smart Search" }, { value: "filter", label: "Filter Search", icon: <SlidersHorizontal size={15} aria-hidden="true" /> }]} />
           {mode === "smart" ? (
-            <form className="search-panel__smart" onSubmit={submitSmart} aria-label="AI smart search">
+            <form className="search-panel__smart" onSubmit={submitSmart} aria-label="Smart search">
               <div className="search-panel__row">
                 <label className="sr-only" htmlFor="hero-query">Describe the property you are looking for</label>
                 <input id="hero-query" className="control control--pill" value={sentence} onChange={(e) => setSentence(e.target.value)} placeholder="Describe the property you are looking for..." autoComplete="off" />
@@ -67,8 +63,8 @@ export function Hero() {
               <Button variant="accent">Search</Button>
             </form>
           )}
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

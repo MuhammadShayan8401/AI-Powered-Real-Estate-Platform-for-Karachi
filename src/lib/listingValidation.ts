@@ -1,10 +1,11 @@
 import { isEmail } from "@/lib/format";
+import type { SizeUnit } from "@/types";
 import { AREA_NAMES } from "@/data/areas";
 import { propertyTypeNeedsRooms } from "@/lib/listings";
 
 export interface ListingFormValues {
   title: string; description: string; mode: "Buy" | "Rent"; type: "House" | "Apartment" | "Plot";
-  area: string; address: string; landmark: string; price: string; size: string; unit: "sq ft" | "sq yd";
+  area: string; address: string; landmark: string; price: string; size: string; unit: SizeUnit;
   beds: string; baths: string; parking: boolean; furnished: "Furnished" | "Unfurnished" | "Not applicable";
   sellerName: string; phone: string; email: string;
 }

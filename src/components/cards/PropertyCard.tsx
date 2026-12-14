@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import { Bath, BedDouble, Heart, Maximize, MapPin } from "lucide-react";
 import type { Property } from "@/types";
@@ -9,8 +10,9 @@ import { useSavedProperties } from "@/hooks/useSavedProperties";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { loginUrl, withIntent } from "@/lib/auth";
 import { Tag } from "@/components/ui/Tag";
+import { API_ENABLED } from "@/lib/api";
 
-export function PropertyCard({ property: p, layout = "grid", actions, priority = false, badge, footer, showSave = true }: { property: Property; layout?: "grid" | "list"; actions?: React.ReactNode; priority?: boolean; badge?: React.ReactNode; footer?: React.ReactNode; showSave?: boolean }) {
+export function PropertyCard({ property: p, layout = "grid", actions, priority = false, badge, footer, showSave = true, onHover, linked = false }: { property: Property; layout?: "grid" | "list"; actions?: React.ReactNode; priority?: boolean; badge?: React.ReactNode; footer?: React.ReactNode; showSave?: boolean; onHover?: (id: Property["id"] | null) => void; linked?: boolean }) {
   const { isSaved, toggle } = useSavedProperties();
   const on = isSaved(p.id);
   const router = useRouter();
@@ -18,7 +20,7 @@ export function PropertyCard({ property: p, layout = "grid", actions, priority =
   // Saving needs an account: send visitors to Login and finish the save afterwards.
   const onHeart = () => { if (user) toggle(p.id); else router.push(loginUrl(withIntent(window.location.pathname + window.location.search, "save", p.id))); };
   return (
-    <article className={`card card--hover property-card property-card--${layout}`}>
+    <motion.article initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} whileHover={{ y: -5 }} transition={{ duration: 0.45 }} id={`property-${p.id}`} className={`card card--hover property-card property-card--${layout} ${linked ? "is-linked" : ""}`} onMouseEnter={() => onHover?.(p.id)} onMouseLeave={() => onHover?.(null)} onFocus={() => onHover?.(p.id)} onBlur={() => onHover?.(null)}>
       <div className="property-card__media">
         {p.image ? <Image src={p.image} alt={p.alt} width={800} height={600} priority={priority} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" /> : <div className="property-card__placeholder" role="img" aria-label="No image added yet">No image yet</div>}
         <span className="property-card__area">{p.area}</span>
@@ -27,7 +29,7 @@ export function PropertyCard({ property: p, layout = "grid", actions, priority =
         </button>}
       </div>
       <div className="property-card__body">
-        <div className="card-tags"><Tag>{p.type} · {p.mode}</Tag>{p.source === "user" && <Tag tone="warn">Seller listing (demo)</Tag>}{badge}</div>
+        <div className="card-tags"><Tag>{p.type} · {p.mode}</Tag>{p.source === "user" && <Tag tone="warn">{API_ENABLED ? "Seller listing" : "Seller listing (demo)"}</Tag>}{badge}</div>
         <h3><Link href={`/property/${p.id}`}>{p.title}</Link></h3>
         <ul className="meta">
           <li><MapPin size={14} />{p.area}</li>
@@ -41,6 +43,6 @@ export function PropertyCard({ property: p, layout = "grid", actions, priority =
         </div>
         {footer}
       </div>
-    </article>
+    </motion.article>
   );
 }

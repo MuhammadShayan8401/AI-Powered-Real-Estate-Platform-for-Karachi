@@ -1,5 +1,7 @@
 "use client";
-import { useState } from "react";
+import { KEYS } from "@/lib/storage";
+import { useRememberedState } from "@/hooks/useRememberedState";
+import { PrintButton } from "@/components/ui/PrintButton";
 import type { Scenario } from "@/types";
 import { AREA_NAMES } from "@/data/areas";
 import { HORIZONS, areaGrowth, buildSeries, projectValue } from "@/lib/forecast";
@@ -13,9 +15,11 @@ import { LineChart } from "@/components/charts/LineChart";
 import { StatCard } from "@/components/cards/StatCard";
 
 export function ForecastView() {
-  const [area, setArea] = useState("DHA");
-  const [value, setValue] = useState("60000000");
-  const [scenario, setScenario] = useState<Scenario>("Base");
+  const [saved, setSaved] = useRememberedState(KEYS.toolForecast, { area: "DHA", value: "60000000", scenario: "Base" as Scenario });
+  const { area, value, scenario } = saved;
+  const setArea = (a: string) => setSaved({ ...saved, area: a });
+  const setValue = (x: string) => setSaved({ ...saved, value: x });
+  const setScenario = (x: Scenario) => setSaved({ ...saved, scenario: x });
   const { log } = useHistory();
   const v = Number(value);
   const valid = v > 0;
@@ -32,6 +36,7 @@ export function ForecastView() {
       </div>
       <div>
         <Notice>Illustrative scenarios from an assumed growth rate. These are not verified predictions of future market prices.</Notice>
+        <div className="button-row"><PrintButton /></div>
         {series && <>
           <div className="grid grid--stats-sm">{HORIZONS.map((y) => <StatCard key={y} label={`${y}-year`} value={formatMoney(projectValue(v, growth, y))} note={`+${((projectValue(v, growth, y) / v - 1) * 100).toFixed(1)}% (range ${formatMoney(series.low[y])} – ${formatMoney(series.high[y])})`} />)}</div>
           <div className="card"><h3 className="h3">Value over 5 years <Tag>Scenario range shaded</Tag></h3>

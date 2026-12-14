@@ -10,12 +10,13 @@ import { ListingDetailsPanel } from "@/features/property/ListingDetailsPanel";
 import { useListings, type Actor } from "@/hooks/useListings";
 import { listingToProperty } from "@/lib/listings";
 import { formatMoney } from "@/lib/format";
+import { API_ENABLED } from "@/lib/api";
 
 const fmtDate = (iso?: string) => (iso ? new Date(iso).toLocaleDateString("en-PK", { day: "numeric", month: "short", year: "numeric" }) : "—");
 
 /** Admin review of seller submissions. Local simulation: it only changes this browser's demo storage. */
 export function ListingModeration({ actor }: { actor: Actor }) {
-  const { listings, ready, moderate, remove } = useListings();
+  const { listings, ready, moderate, remove } = useListings("admin");
   const [view, setView] = useState<"pending" | "all">("pending");
   const [q, setQ] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
@@ -28,17 +29,17 @@ export function ListingModeration({ actor }: { actor: Actor }) {
   const open = listings.find((l) => l.id === openId) ?? null;
   const close = () => { setOpenId(null); setRejecting(false); setReason(""); setReasonError(""); };
 
-  const approve = () => { if (!open) return; const r = moderate(open.id, actor, "approve"); setMsg(r.ok ? { tone: "success", text: `“${open.title}” approved. It now appears in public search.` } : { tone: "error", text: r.error }); close(); };
-  const reject = () => {
+  const approve = async () => { if (!open) return; const r = await moderate(open.id, actor, "approve"); setMsg(r.ok ? { tone: "success", text: `“${open.title}” approved. It now appears in public search.` } : { tone: "error", text: r.error }); close(); };
+  const reject = async () => {
     if (!open) return;
     if (!reason.trim()) { setReasonError("Enter a rejection reason for the seller."); return; }
-    const r = moderate(open.id, actor, "reject", reason); setMsg(r.ok ? { tone: "success", text: `“${open.title}” rejected. The seller can see the reason.` } : { tone: "error", text: r.error }); close();
+    const r = await moderate(open.id, actor, "reject", reason); setMsg(r.ok ? { tone: "success", text: `“${open.title}” rejected. The seller can see the reason.` } : { tone: "error", text: r.error }); close();
   };
-  const del = () => { if (!open) return; const r = remove(open.id, actor); setMsg(r.ok ? { tone: "success", text: "Listing removed." } : { tone: "error", text: r.error }); close(); };
+  const del = async () => { if (!open) return; const r = await remove(open.id, actor); setMsg(r.ok ? { tone: "success", text: "Listing removed." } : { tone: "error", text: r.error }); close(); };
 
   return (
     <div>
-      <Notice>Local simulation: moderation changes only this browser's demo storage. It is not a real multi-user system.</Notice>
+      {!API_ENABLED && <Notice>Local simulation: moderation changes only this browser's demo storage. It is not a real multi-user system.</Notice>}
       {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
       <div className="toolbar">
         <div className="chips" role="group" aria-label="Seller listings view">
@@ -48,7 +49,7 @@ export function ListingModeration({ actor }: { actor: Actor }) {
         <input className="control control--pill" aria-label="Search seller listings" placeholder="Search seller listings…" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
       {!ready ? <div className="card empty" aria-busy="true">Loading…</div> : shown.length === 0 ? (
-        <div className="card empty"><h3>{view === "pending" ? "No listings are waiting for approval" : "No seller listings yet"}</h3><p>Seller submissions made in this browser appear here.</p></div>
+        <div className="card empty"><h3>{view === "pending" ? "No listings are waiting for approval" : "No seller listings yet"}</h3><p>{API_ENABLED ? "Seller submissions from every user appear here." : "Seller submissions made in this browser appear here."}</p></div>
       ) : (
         <div className="card table-card"><div className="table-scroll"><table>
           <thead><tr><th scope="col">Listing</th><th scope="col">Area</th><th scope="col">Seller</th><th scope="col">Price</th><th scope="col">Submitted</th><th scope="col">Status</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>

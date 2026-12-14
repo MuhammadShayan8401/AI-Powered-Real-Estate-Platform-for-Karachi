@@ -4,7 +4,7 @@ export type AreaName =
 
 export type PropertyType = "House" | "Apartment" | "Plot";
 export type ListingMode = "Buy" | "Rent";
-export type SizeUnit = "sq yd" | "sq ft";
+export type SizeUnit = "sq yd" | "sq ft" | "marla" | "kanal";
 
 /** Sample listings use numeric ids; seller-submitted demo listings use string ids that start with "u-". */
 export type PropertyId = number | string;
@@ -19,6 +19,8 @@ export interface Property {
   /** Present on seller-submitted demo listings only. */
   source?: "sample" | "user"; description?: string; address?: string; landmark?: string; parking?: boolean;
   furnished?: Furnished; images?: string[]; seller?: SellerInfo; status?: ListingStatus; postedAt?: string;
+  /** Map pin (API listings only). */
+  latitude?: number; longitude?: number;
 }
 
 /** A seller-submitted demo listing as stored in the browser (frontend simulation, not a real database record). */
@@ -28,6 +30,8 @@ export interface UserListing {
   title: string; description: string; mode: ListingMode; type: PropertyType; area: AreaName; address: string; landmark: string;
   price: number; size: number; unit: SizeUnit; beds: number; baths: number; parking: boolean; furnished: Furnished;
   images: string[]; seller: SellerInfo;
+  /** Set when the listing comes from the API. */
+  latitude?: number; longitude?: number; isSample?: boolean;
 }
 
 export const LOCATION_FACTORS = ["Accessibility", "Education", "Healthcare", "Connectivity", "Lifestyle", "Infrastructure"] as const;

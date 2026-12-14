@@ -44,7 +44,7 @@ export function BrandLockup({ href = "/" }: { href?: string }) {
 export function Wordmark({ height = 56, plate = false, href = "/", fluid }: { height?: number; plate?: boolean; href?: string | null; fluid?: number }) {
   const img = (
     <span className={`wordmark ${plate ? "wordmark--plate" : ""}`}>
-      <Image src={WORDMARK.src} alt={`${BRAND_URDU} — AI Property Valuation, Karachi`} width={WORDMARK.width} height={WORDMARK.height} unoptimized priority style={fluid ? { width: "100%", maxWidth: fluid, height: "auto" } : { height, width: "auto" }} />
+      <Image src={WORDMARK.src} alt={`${BRAND_URDU} — Property Valuation, Karachi`} width={WORDMARK.width} height={WORDMARK.height} unoptimized priority style={fluid ? { width: "100%", maxWidth: fluid, height: "auto" } : { height, width: "auto" }} />
     </span>
   );
   return href ? <Link href={href} aria-label={`${BRAND_URDU} home`}>{img}</Link> : img;
