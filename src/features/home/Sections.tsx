@@ -28,7 +28,11 @@ export function Approach() {
 export function Tools() {
   return (
     <section className="section section--alt"><div className="wrap">
+<<<<<<< HEAD
       <Reveal><div className="eyebrow">Tools</div><h2 className="h2">Eight checks, <em>one</em> explained view</h2></Reveal>
+=======
+      <Reveal><div className="eyebrow">AI tools</div><h2 className="h2">Eight checks, <em>one</em> explained view</h2></Reveal>
+>>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
       <div className="grid grid--tools">
         {TOOLS.map((t, i) => { const Icon = ICONS[t.icon]; return (
           <Reveal key={t.href + t.title} delay={i * 50}>
@@ -67,7 +71,11 @@ export function HowItWorks() {
 export function Stats() {
   return (
     <section className="section section--dark"><div className="wrap">
+<<<<<<< HEAD
       <div className="grid grid--stats"><StatCounter to={10} label="Karachi areas covered" /><StatCounter to={8} label="Analysis modules" /><StatCounter to={6} label="Location factors" /><StatCounter to={3} label="Forecast horizons" /></div>
+=======
+      <div className="grid grid--stats"><StatCounter to={10} label="Karachi areas covered" /><StatCounter to={8} label="AI modules" /><StatCounter to={6} label="Location factors" /><StatCounter to={3} label="Forecast horizons" /></div>
+>>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
       <p className="muted-light">Project scope figures for this demo, not user or market statistics.</p>
     </div></section>
   );

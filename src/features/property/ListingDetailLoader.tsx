@@ -2,7 +2,10 @@
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Notice } from "@/components/ui/Notice";
+<<<<<<< HEAD
 import { SkeletonDetail } from "@/components/ui/Skeleton";
+=======
+>>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
 import { useListings } from "@/hooks/useListings";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useAdminSession } from "@/hooks/useAdminSession";
@@ -18,7 +21,11 @@ export function ListingDetailLoader({ id }: { id: string }) { return API_ENABLED
 function ApiListingDetail({ id }: { id: string }) {
   const { admin, ready: adminReady } = useAdminSession();
   const { property: p, ready, error } = useRemoteProperty(id, !!admin);
+<<<<<<< HEAD
   if (!ready || !adminReady) return <><PageHeader eyebrow="Property" title="Loading…" intro="Fetching the listing." /><section className="section section--top"><div className="wrap"><SkeletonDetail /></div></section></>;
+=======
+  if (!ready || !adminReady) return <><PageHeader eyebrow="Property" title="Loading…" intro="Fetching the listing." /><section className="section section--top"><div className="wrap"><div className="card empty" aria-busy="true">Loading…</div></div></section></>;
+>>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
   if (!p) return <><PageHeader eyebrow="Property" title="Listing not available" intro="It may have been removed or is awaiting approval." /><section className="section section--top"><div className="wrap"><div className="card empty"><p>{error ?? "This listing is not available."}</p><Button href="/search">Back to search</Button></div></div></section></>;
   return <>
     <PageHeader eyebrow={`${p.type} · ${p.area}`} title={p.title} intro={p.source === "sample" ? "Sample listing for demonstration. Prices and details are illustrative." : "Seller-submitted listing. Details are entered by the seller and are not verified."} />
@@ -30,7 +37,11 @@ function LocalListingDetail({ id }: { id: string }) {
   const { listings, ready } = useListings();
   const { user, ready: userReady } = useCurrentUser();
   const { admin, ready: adminReady } = useAdminSession();
+<<<<<<< HEAD
   if (!ready || !userReady || !adminReady) return <><PageHeader eyebrow="Property" title="Loading…" intro="Fetching the listing from this browser." /><section className="section section--top"><div className="wrap"><SkeletonDetail /></div></section></>;
+=======
+  if (!ready || !userReady || !adminReady) return <><PageHeader eyebrow="Property" title="Loading…" intro="Fetching the listing from this browser." /><section className="section section--top"><div className="wrap"><div className="card empty" aria-busy="true">Loading…</div></div></section></>;
+>>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
   const l = listings.find((x) => x.id === id);
   const allowed = l && (l.status === "Approved" || isOwner(l, user?.email) || !!admin);
   if (!l || !allowed) return <><PageHeader eyebrow="Property" title="Listing not available" intro="It may have been removed, is awaiting approval, or was created in another browser." /><section className="section section--top"><div className="wrap"><div className="card empty"><p>Seller listings are demo records stored only in the browser where they were created.</p><Button href="/search">Back to search</Button></div></div></section></>;

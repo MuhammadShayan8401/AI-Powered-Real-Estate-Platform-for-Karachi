@@ -20,7 +20,11 @@ import { API_ENABLED, api } from "@/lib/api";
 type Tab = "Overview" | "My Properties" | "Saved" | "History" | "Notifications" | "Settings";
 const GUEST: UserProfile = { name: "Demo User", email: "demo@example.com", role: "User" };
 const NOTICES: Record<string, string> = { submitted: "Your listing was submitted and is now Pending Approval. It will appear in search after an admin approves it.", draft: "Draft saved. You can finish and submit it from My Properties." };
+<<<<<<< HEAD
 const NOTIFICATIONS = ["Sample: a saved property was updated.", "Sample: your price check was completed.", "Welcome! Explore the tools from the navigation bar."];
+=======
+const NOTIFICATIONS = ["Sample: a saved property was updated.", "Sample: your price check was completed.", "Welcome! Explore the AI tools from the navigation bar."];
+>>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
 
 export function DashboardView({ initialTab, notice }: { initialTab?: string; notice?: string }) {
   const { user: session, logout } = useCurrentUser();

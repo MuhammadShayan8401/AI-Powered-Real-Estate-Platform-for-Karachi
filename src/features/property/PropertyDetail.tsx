@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
+<<<<<<< HEAD
 import { Lightbox } from "@/components/ui/Lightbox";
 import { PrintButton } from "@/components/ui/PrintButton";
+=======
+>>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
 import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import type { Property } from "@/types";
@@ -36,15 +39,22 @@ export function PropertyDetail({ property: p, banner }: { property: Property; ba
   const area = getArea(p.area);
   const user = p.source === "user";
   const images = p.images && p.images.length ? p.images : [p.image];
+<<<<<<< HEAD
   const [zoom, setZoom] = useState(false);
+=======
+>>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
   useEffect(() => { const v = readJson<(number | string)[]>(KEYS.viewed, []); writeJson(KEYS.viewed, [p.id, ...(Array.isArray(v) ? v : []).filter((x) => x !== p.id)].slice(0, 10)); }, [p.id]);
   return (
     <section className="section section--top"><div className="wrap">
       {banner}
       <div className="split">
         <div className="gallery">
+<<<<<<< HEAD
           <Lightbox images={images.filter(Boolean)} index={active} alt={p.alt} open={zoom} onClose={() => setZoom(false)} onIndex={setActive} />
           {images[active] && <button type="button" className="gallery__main" onClick={() => setZoom(true)} aria-label="Open photo viewer"><Image className="split__image split__image--wide" src={images[active]} alt={`${p.alt} (photo ${active + 1} of ${images.length})`} width={1200} height={900} priority sizes="(max-width: 900px) 100vw, 50vw" /></button>}
+=======
+          {images[active] && <Image className="split__image split__image--wide" src={images[active]} alt={`${p.alt} (photo ${active + 1} of ${images.length})`} width={1200} height={900} priority sizes="(max-width: 900px) 100vw, 50vw" />}
+>>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
           {images.length > 1 && <ul className="gallery__thumbs" aria-label="Property photos">{images.map((src, i) => <li key={i}><button className={i === active ? "is-on" : ""} aria-label={`Show photo ${i + 1}`} aria-pressed={i === active} onClick={() => setActive(i)}><Image src={src} alt="" width={120} height={90} /></button></li>)}</ul>}
         </div>
         <div>
@@ -56,7 +66,10 @@ export function PropertyDetail({ property: p, banner }: { property: Property; ba
             <Button variant="accent" onClick={onSave}>{account && isSaved(p.id) ? "Remove from saved" : "Save property"}</Button>
             {user ? <Button variant="outline" onClick={onContact}>Contact seller</Button> : <Button variant="outline" href="/price-check">Check this price</Button>}
             <Button variant="outline" href={`/location-score?area=${encodeURIComponent(p.area)}`}>Location score</Button>
+<<<<<<< HEAD
             <PrintButton label="Print listing" />
+=======
+>>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
           </div>
           {!user && <p className="muted">This is a sample listing, so there is no seller to contact.</p>}
         </div>

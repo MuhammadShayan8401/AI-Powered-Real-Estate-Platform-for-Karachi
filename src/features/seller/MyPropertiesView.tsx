@@ -6,7 +6,10 @@ import { StatCard } from "@/components/cards/StatCard";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { Notice } from "@/components/ui/Notice";
+<<<<<<< HEAD
 import { SkeletonCards } from "@/components/ui/Skeleton";
+=======
+>>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useListings, type ListingFields } from "@/hooks/useListings";
@@ -44,7 +47,11 @@ export function MyPropertiesView() {
         <StatCard label="Total submitted" value={mine.length} /><StatCard label="Pending approval" value={count("Pending Approval")} /><StatCard label="Approved" value={count("Approved")} />
         <StatCard label="Rejected" value={count("Rejected")} /><StatCard label="Sold / Rented" value={count("Sold", "Rented")} /><StatCard label="Drafts" value={count("Draft")} />
       </div>
+<<<<<<< HEAD
       {!ready ? <SkeletonCards count={3} /> : mine.length === 0 ? (
+=======
+      {!ready ? <div className="card empty" aria-busy="true">Loading…</div> : mine.length === 0 ? (
+>>>>>>> 995c2f35a796b0444f33d17a7c4b5cf2664a3a31
         <div className="card empty"><h3>You have not posted any properties yet</h3><p>Add a listing and an admin will review it before it appears in search.</p><Button variant="accent" href="/post-property">Post your first ad</Button></div>
       ) : (
         <div className="grid grid--cards">{mine.map((l) => (
