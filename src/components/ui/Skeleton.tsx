@@ -1,3 +1,5 @@
+import { ShimmerText } from "@/components/motion/ShimmerText";
+
 /** Placeholder blocks shown while data loads. They reuse the card, grid and radius styles, so layout does not jump when content arrives. */
 export function Skeleton({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
   return <span className={`skeleton ${className}`} style={style} aria-hidden="true" />;
@@ -37,6 +39,22 @@ export function SkeletonDetail() {
         <Skeleton style={{ width: "70%", height: 16 }} />
         <Skeleton style={{ width: "55%", height: 16 }} />
       </div>
+    </div>
+  );
+}
+
+/** Stand-in for a result panel while a calculation runs. */
+export function ResultSkeleton({ label }: { label: string }) {
+  return (
+    <div className="card result-skeleton" role="status" aria-busy="true">
+      <span className="result-skeleton__label"><ShimmerText>{label}</ShimmerText></span>
+      <span aria-hidden="true" style={{ display: "grid", gap: 14 }}>
+        <Skeleton style={{ width: "62%", height: 44 }} />
+        <Skeleton style={{ width: "48%", height: 16 }} />
+        <Skeleton style={{ width: "100%", height: 14, borderRadius: 99 }} />
+        <Skeleton style={{ width: "90%", height: 14 }} />
+        <Skeleton style={{ width: "74%", height: 14 }} />
+      </span>
     </div>
   );
 }

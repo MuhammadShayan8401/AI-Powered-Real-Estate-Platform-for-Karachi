@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { animate, motion, useInView, useMotionValue } from "framer-motion";
+import { PopNumber } from "@/components/motion/PopNumber";
 
 export function ScoreRing({ value, label, size = 130 }: { value: number; label?: string; size?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -11,7 +12,7 @@ export function ScoreRing({ value, label, size = 130 }: { value: number; label?:
   return (
     <div className="score-ring" style={{ width: size }}>
       <motion.div ref={ref} className="score-ring__dial" style={{ width: size, height: size, ["--v" as string]: v }} role="img" aria-label={`${label ?? "Score"}: ${value.toFixed(1)} out of 10`}>
-        <span style={{ fontSize: size * 0.27 }}>{value.toFixed(1)}</span>
+        <span style={{ fontSize: size * 0.27 }}><PopNumber value={value.toFixed(1)} /></span>
       </motion.div>
       {label && <div className="score-ring__label">{label}</div>}
     </div>

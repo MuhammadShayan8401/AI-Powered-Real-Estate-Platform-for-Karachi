@@ -45,7 +45,7 @@ function detailMessage(d: unknown): string {
       return `${field ? `${field}: ` : ""}${e.msg ?? "Invalid value"}`;
     }).join("; ");
   }
-  return "Something went wrong. Please try again.";
+  return "Something went wrong, so please try again.";
 }
 
 function sessionExpired(who: Who) {

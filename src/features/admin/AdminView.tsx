@@ -54,7 +54,7 @@ function AdminPanel() {
       </aside>
       <main className="admin__main">
         <h1>{section}</h1>
-        {API_ENABLED ? <Notice>Live API. Valuation, report and data-quality panels are sample data.</Notice> : <Notice>Demo admin with sample records. Changes are not saved.</Notice>}
+        {API_ENABLED ? <Notice>Connected to the live API, with the valuation, report and data-quality panels still using sample data.</Notice> : <Notice>Demo admin with sample records. Changes are not saved.</Notice>}
         {API_ENABLED && adm.error && <Notice tone="error">{adm.error}</Notice>}
         {adminMsg && <Notice tone="error">{adminMsg}</Notice>}
         {section === "Overview" && <>

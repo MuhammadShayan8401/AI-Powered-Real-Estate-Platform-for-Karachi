@@ -8,6 +8,7 @@ import { validateListing, type ListingErrors, type ListingFormValues } from "@/l
 import { API_ENABLED } from "@/lib/api";
 import { Button } from "@/components/ui/Button";
 import { Notice } from "@/components/ui/Notice";
+import { SwapText } from "@/components/motion/SwapText";
 import { PropertyForm } from "./PropertyForm";
 import { ListingPreview } from "./ListingPreview";
 
@@ -71,11 +72,11 @@ export function PostPropertyView({ editId }: { editId?: string }) {
       <div ref={summary} tabIndex={-1} aria-live="polite">{message && <Notice tone={message.tone}>{message.text}</Notice>}{Object.keys(errors).length > 0 && <ul className="error-summary">{Object.values(errors).map((m) => <li key={m}>{m}</li>)}</ul>}</div>
       {step === "edit" ? <>
         <PropertyForm values={values} errors={errors} images={images} onChange={setValues} onImages={setImages} pin={pin} onPin={setPin} />
-        <div className="button-row button-row--sticky"><Button variant="accent" type="button" onClick={preview} disabled={busy}>Preview listing</Button><Button variant="outline" type="button" onClick={draft} disabled={busy}>{busy ? "Saving…" : "Save as draft"}</Button><Button variant="outline" href="/dashboard?tab=my-properties">Cancel</Button></div>
+        <div className="button-row button-row--sticky"><Button variant="accent" type="button" onClick={preview} disabled={busy}>Preview listing</Button><Button variant="outline" type="button" onClick={draft} disabled={busy}><SwapText>{busy ? "Saving…" : "Save as draft"}</SwapText></Button><Button variant="outline" href="/dashboard?tab=my-properties">Cancel</Button></div>
       </> : <>
         <h2 className="h3">Preview: how your listing will look</h2>
         <ListingPreview values={values} images={images} />
-        <div className="button-row button-row--sticky"><Button variant="outline" type="button" onClick={() => setStep("edit")} disabled={busy}>Back to edit</Button><Button variant="accent" type="button" onClick={() => void persist(true)} disabled={busy}>{busy ? "Submitting…" : editId ? "Save and submit for approval" : "Submit for approval"}</Button></div>
+        <div className="button-row button-row--sticky"><Button variant="outline" type="button" onClick={() => setStep("edit")} disabled={busy}>Back to edit</Button><Button variant="accent" type="button" onClick={() => void persist(true)} disabled={busy}><SwapText>{busy ? "Submitting…" : editId ? "Save and submit for approval" : "Submit for approval"}</SwapText></Button></div>
       </>}
     </div></section>
   );

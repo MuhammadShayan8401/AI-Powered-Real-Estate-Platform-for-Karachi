@@ -42,7 +42,7 @@ export function ForecastView() {
           <div className="card"><h3 className="h3">Value over 5 years <Tag>Scenario range shaded</Tag></h3>
             <LineChart labels={["Now", "1y", "2y", "3y", "4y", "5y"]} series={[{ name: `${scenario} scenario`, values: series[scenario === "Cautious" ? "low" : scenario === "Optimistic" ? "high" : "base"], color: "var(--terracotta)" }]} band={[series.low, series.high]} format={formatMoney} />
           </div>
-          <div className="card"><h3 className="h3">Assumptions</h3><ul className="plain-list"><li>Constant yearly growth. No market shocks modelled.</li></ul></div>
+          <div className="card"><h3 className="h3">Assumptions</h3><ul className="plain-list"><li>Assumes constant yearly growth and no market shocks.</li></ul></div>
         </>}
       </div>
     </div></section>

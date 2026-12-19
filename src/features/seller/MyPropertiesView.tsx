@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { Notice } from "@/components/ui/Notice";
 import { SkeletonCards } from "@/components/ui/Skeleton";
+import { SkeletonReveal } from "@/components/motion/SkeletonReveal";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useListings, type ListingFields } from "@/hooks/useListings";
@@ -44,7 +45,8 @@ export function MyPropertiesView() {
         <StatCard label="Total submitted" value={mine.length} /><StatCard label="Pending approval" value={count("Pending Approval")} /><StatCard label="Approved" value={count("Approved")} />
         <StatCard label="Rejected" value={count("Rejected")} /><StatCard label="Sold / Rented" value={count("Sold", "Rented")} /><StatCard label="Drafts" value={count("Draft")} />
       </div>
-      {!ready ? <SkeletonCards count={3} /> : mine.length === 0 ? (
+      <SkeletonReveal ready={ready} skeleton={<SkeletonCards count={3} />}>
+      {mine.length === 0 ? (
         <div className="card empty"><h3>You have not posted any properties yet</h3><p>An admin reviews it before it appears in search.</p><Button variant="accent" href="/post-property">Post your first ad</Button></div>
       ) : (
         <div className="grid grid--cards">{mine.map((l) => (
@@ -60,6 +62,7 @@ export function MyPropertiesView() {
               </div>
             </div>} />))}
         </div>)}
+      </SkeletonReveal>
       <Modal open={!!confirm} title="Delete this listing?" onClose={() => setConfirm(null)}>
         <p>“{confirm?.title}” will be removed{API_ENABLED ? "" : " from this browser"} and from public results. This cannot be undone.</p>
         <div className="button-row"><Button variant="accent" onClick={() => { if (confirm) void report(remove(confirm.id, actor), "Listing deleted."); setConfirm(null); }}>Delete listing</Button><Button variant="outline" onClick={() => setConfirm(null)}>Cancel</Button></div>

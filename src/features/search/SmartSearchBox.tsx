@@ -1,7 +1,9 @@
 "use client";
 import type { FormEvent } from "react";
-import { Search, X } from "lucide-react";
+import { Search } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { ClearableInput } from "@/components/forms/ClearableInput";
+import { SwapText } from "@/components/motion/SwapText";
 
 // Chosen so each one matches at least one of the sample listings.
 export const SEARCH_SUGGESTIONS = [
@@ -14,14 +16,12 @@ export function SmartSearchBox({ query, setQuery, busy, onSearch, onClear }: { q
   const submit = (e: FormEvent) => { e.preventDefault(); if (query.trim()) onSearch(query.trim()); };
   return (
     <div className="card smart-search">
-      <div className="eyebrow">Smart Search</div>
       <h2 className="h3 smart-search__title">Describe what you want</h2>
       <form onSubmit={submit} role="search" aria-label="Smart property search">
         <label className="sr-only" htmlFor="smart-query">Describe the property you are looking for</label>
         <div className="smart-search__row">
-          <input id="smart-query" className="control control--pill smart-search__input" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Describe the property you are looking for..." autoComplete="off" />
-          <Button variant="accent" disabled={busy || !query.trim()}><Search size={16} /> {busy ? "Searching…" : "Search"}</Button>
-          {query && <button type="button" className="icon-btn" aria-label="Clear search" onClick={onClear}><X size={18} /></button>}
+          <ClearableInput id="smart-query" className="smart-search__input" value={query} onValueChange={setQuery} onClear={onClear} clearLabel="Clear search" placeholder="Describe the property you are looking for..." autoComplete="off" />
+          <Button variant="accent" disabled={busy || !query.trim()}><Search size={16} /> <SwapText>{busy ? "Searching…" : "Search"}</SwapText></Button>
         </div>
       </form>
       <div className="smart-search__suggest" aria-label="Example searches">

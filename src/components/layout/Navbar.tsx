@@ -7,6 +7,8 @@ import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScro
 import { NAV_LINKS } from "@/data/site";
 import { BrandLockup } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
+import { IconSwap } from "@/components/motion/IconSwap";
+import { AccountMenu } from "./AccountMenu";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 
 const glide = { type: "spring", stiffness: 500, damping: 38 } as const;
@@ -69,11 +71,9 @@ export function Navbar() {
           ))}
         </ul>
         <Button href="/post-property" variant="accent" small className="nav__post">Post an Ad</Button>
-        <Button href={account.href} variant="light" small className="nav__login">{account.label}</Button>
+        {user ? <AccountMenu /> : <Button href={account.href} variant="light" small className="nav__login">{account.label}</Button>}
         <button ref={burger} className="nav__burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls={`${uid}-menu`} onClick={() => setOpen(!open)}>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span key={open ? "x" : "m"} style={{ display: "grid" }} initial={{ rotate: -70, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 70, opacity: 0 }} transition={{ duration: 0.15 }}>{open ? <X /> : <Menu />}</motion.span>
-          </AnimatePresence>
+          <IconSwap active={open} on={<X />} off={<Menu />} />
         </button>
         <AnimatePresence initial={false}>
           {open && (

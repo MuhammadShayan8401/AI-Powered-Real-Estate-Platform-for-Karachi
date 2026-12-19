@@ -4,5 +4,5 @@ import { PriceCheckView } from "@/features/price-check/PriceCheckView";
 
 export const metadata: Metadata = { title: "Listing Price Check" };
 export default function PriceCheckPage() {
-  return (<><PageHeader eyebrow="Listing price check" title={<>Is the asking price <em>fair</em>?</>} intro="Get a fair range and a verdict." /><PriceCheckView /></>);
+  return (<><PageHeader title={<>Is the asking price fair?</>} intro="Get a fair range and a verdict." /><PriceCheckView /></>);
 }

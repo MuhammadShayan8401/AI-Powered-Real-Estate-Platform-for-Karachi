@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Terms of Use" };
 
 export default function TermsPage() {
   return (<>
-    <PageHeader eyebrow="Legal" title={<>Terms of <em>use</em></>} intro="Last updated December 2026." />
+    <PageHeader title={<>Terms of use</>} intro="Last updated December 2026." />
     <Prose>
       <ProseSection title="Decision support only">
         <p>Aashiana is an academic project of SSUET. Results are estimates, not a formal valuation, legal advice or financial advice. Verify any property and price independently.</p>

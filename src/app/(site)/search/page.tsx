@@ -11,6 +11,6 @@ export default async function SearchPage({ searchParams }: { searchParams: Param
   const sp = await searchParams;
   const area = one(sp.area) ?? null;
   const type = one(sp.type), mode = one(sp.mode), max = one(sp.max), min = one(sp.min), q = one(sp.q), view = one(sp.view);
-  return (<><PageHeader eyebrow="Search" title={<>Find your <em>next</em> address</>} intro="Describe it, or set filters." />
+  return (<><PageHeader title={<>Find your next address</>} intro="Describe it, or set filters." />
     <SearchView key={`${view}${q}${area}${type}${mode}${max}${min}`} initial={{ view: view === "filter" ? "filter" : view === "smart" ? "smart" : undefined, q: q?.slice(0, 300), area: isAreaName(area) ? area : undefined, type: ["House", "Apartment", "Plot"].includes(type ?? "") ? type : undefined, mode: ["Buy", "Rent"].includes(mode ?? "") ? mode : undefined, min: min && /^\d+$/.test(min) ? min : undefined, max: max && /^\d+$/.test(max) ? max : undefined }} /></>);
 }

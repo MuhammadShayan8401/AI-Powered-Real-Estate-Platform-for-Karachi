@@ -6,5 +6,5 @@ import { DashboardView } from "@/features/dashboard/DashboardView";
 export const metadata: Metadata = { title: "Dashboard" };
 export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ tab?: string; notice?: string }> }) {
   const { tab, notice } = await searchParams;
-  return (<><PageHeader eyebrow="Your dashboard" title={<>Your property <em>activity</em></>} intro="Saved homes, history and settings." /><AccessGate nextPath="/dashboard" what="Your dashboard is personal to your account."><DashboardView initialTab={tab} notice={notice} /></AccessGate></>);
+  return (<><PageHeader title={<>Your property activity</>} intro="Saved homes, history and settings." /><AccessGate nextPath="/dashboard" what="Your dashboard is personal to your account."><DashboardView initialTab={tab} notice={notice} /></AccessGate></>);
 }

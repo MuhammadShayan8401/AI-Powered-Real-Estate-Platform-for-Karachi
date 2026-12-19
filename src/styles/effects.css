@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Interaction effects. The 20-item list and where each one lives: docs/MOTION.md
+   Everything here follows the site tokens (tokens.css). Reduced-motion rules are at the bottom.
+   ========================================================================== */
+
+/* 2 Number pop-in, 3 Text state swaps, 6 Icon swap */
+.pop-number { white-space: pre-wrap; } .pop-digit { display: inline-block; }
+.swap-text { display: inline-flex; overflow: hidden; line-height: 1.3; vertical-align: bottom; } .swap-text > span { display: inline-block; }
+.icon-swap { display: grid; place-items: center; }
+
+/* 7 Success check */
+.success-check { flex: none; display: block; }
+.notice--success { display: flex; align-items: center; gap: 10px; }
+
+/* 10 Error state shake (Field, Checkbox, error summary) */
+@keyframes shake { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-7px); } 40%, 60% { transform: translateX(7px); } }
+.is-shaking { animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+.error-summary { animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+
+/* 20 Checkbox check: the tick draws itself */
+.check { position: relative; cursor: pointer; }
+.check input { position: absolute; left: 0; opacity: 0; width: 22px; height: 22px; margin: 0; cursor: pointer; }
+.check__box { flex: none; width: 22px; height: 22px; border: 1.5px solid #8d8b86; border-radius: 7px; background: var(--white); display: grid; place-items: center; transition: background 0.2s, border-color 0.2s; }
+.check__box svg { width: 14px; height: 14px; stroke: var(--white); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.check__box path { stroke-dasharray: 16; stroke-dashoffset: 16; transition: stroke-dashoffset 0.28s 0.06s cubic-bezier(0.65, 0, 0.35, 1); }
+.check:hover .check__box { border-color: var(--terracotta); }
+.check input:checked + .check__box { background: var(--terracotta); border-color: var(--terracotta); animation: check-pop 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.check input:checked + .check__box path { stroke-dashoffset: 0; }
+.check input:focus-visible + .check__box { outline: 3px solid var(--terracotta); outline-offset: 2px; }
+.check input:disabled + .check__box { opacity: 0.5; }
+@keyframes check-pop { 40% { transform: scale(0.86); } 100% { transform: scale(1); } }
+
+/* 11 Input clear with dissolve */
+.clearable { position: relative; display: block; flex: 1 1 320px; min-width: 0; }
+.clearable__input { width: 100%; padding-right: 46px; }
+.clearable__btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--cream); color: var(--brown); display: grid; place-items: center; } .clearable__btn:hover { background: var(--border); color: var(--espresso); }
+.clearable__ghost { position: absolute; left: 19px; right: 46px; top: 0; bottom: 0; display: flex; align-items: center; overflow: hidden; white-space: nowrap; font-size: 16px; pointer-events: none; animation: dissolve 0.5s ease-out forwards; }
+@keyframes dissolve { from { opacity: 1; filter: blur(0); transform: translateY(0); letter-spacing: 0; } to { opacity: 0; filter: blur(8px); transform: translateY(-6px) scale(1.03); letter-spacing: 0.08em; } }
+.search-panel__row .clearable { flex: 1 1 280px; } .search-panel__row .clearable .control { min-height: 52px; font-size: 16px; }
+.smart-search__row .clearable .control { min-height: 52px; font-size: 16px; }
+
+/* 13 Text reveal */
+.reveal-word { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.08em 0 0.16em; margin: -0.08em 0 -0.16em; }
+.reveal-word__inner { display: inline-block; will-change: transform; }
+
+/* 14 Shimmer text */
+.shimmer-text { color: transparent; background: linear-gradient(100deg, var(--brown) 0 38%, var(--terracotta) 50%, var(--brown) 62% 100%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; animation: text-shimmer 2.1s linear infinite; }
+@keyframes text-shimmer { to { background-position: 0 0; } }
+.bubble--typing { align-items: center; } .bubble--typing .shimmer-text { margin-left: 4px; font-size: 13px; }
+
+/* 15 Organic shimmer: two soft highlights with different speeds and offsets, plus a slow breathing, so the sweep never looks mechanical */
+.skeleton { position: relative; overflow: hidden; display: block; border-radius: var(--radius-field); background: var(--cream); animation: sk-breathe var(--sk-breathe, 3.2s) ease-in-out var(--sk-delay, 0s) infinite; }
+.skeleton::before, .skeleton::after { content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; border-radius: 50%; transform: translateX(-130%) skewX(-12deg); }
+.skeleton::before { width: 55%; background: radial-gradient(closest-side, #ffffffd9, #fff0); animation: sk-sweep var(--sk-a, 2.3s) cubic-bezier(0.45, 0.05, 0.35, 1) var(--sk-delay, 0s) infinite; }
+.skeleton::after { width: 30%; background: radial-gradient(closest-side, #ffffff99, #fff0); animation: sk-sweep var(--sk-b, 3.4s) cubic-bezier(0.6, 0, 0.4, 1) calc(var(--sk-delay, 0s) - 1.1s) infinite; }
+.skeleton:nth-child(2n) { --sk-delay: -0.7s; --sk-a: 2.8s; }
+.skeleton:nth-child(3n) { --sk-delay: -1.5s; --sk-a: 2.1s; --sk-b: 3.9s; }
+.skeleton:nth-child(5n) { --sk-delay: -2.2s; --sk-breathe: 4.1s; }
+.grid > .skeleton-card:nth-child(2n) { --sk-delay: -0.9s; } .grid > .skeleton-card:nth-child(3n) { --sk-delay: -1.8s; }
+@keyframes sk-sweep { 0% { transform: translateX(-130%) skewX(-12deg); } 70%, 100% { transform: translateX(260%) skewX(-12deg); } }
+@keyframes sk-breathe { 0%, 100% { opacity: 1; } 45% { opacity: 0.74; } 70% { opacity: 0.92; } }
+.result-skeleton { display: grid; gap: 14px; } .result-skeleton__label { font-size: 14px; }
+
+/* 17 Toast open and close */
+.toast-region { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 95; display: flex; flex-direction: column; gap: 10px; align-items: center; width: min(440px, calc(100vw - 28px)); pointer-events: none; }
+.toast { position: relative; overflow: hidden; pointer-events: auto; display: flex; align-items: center; gap: 12px; width: 100%; background: var(--espresso); color: var(--white); padding: 12px 10px 14px 16px; border-radius: 20px; box-shadow: var(--shadow-lg); }
+.toast__icon { display: grid; flex: none; } .toast--success .toast__icon { color: #b9d093; } .toast--error .toast__icon { color: #f0b9a3; } .toast--info .toast__icon { color: var(--sand); }
+.toast__body { display: grid; gap: 1px; flex: 1; min-width: 0; font-size: 14px; } .toast__body strong { font-weight: 500; } .toast__body span { color: #cfcfcc; font-size: 13px; }
+.toast__action { background: none; border: 0; color: var(--white); text-decoration: underline; font-size: 14px; padding: 8px; min-height: 36px; border-radius: 12px; } .toast__action:hover { background: #ffffff1c; }
+.toast__close { background: none; border: 0; color: #cfcfcc; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none; } .toast__close:hover { background: #ffffff1c; color: var(--white); }
+.toast__timer { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--terracotta); transform-origin: left; }
+@media (max-width: 640px) { .toast-region { bottom: 84px; } }
+
+/* 18 Like button */
+.heart__icon { display: grid; }
+.heart__burst { position: absolute; inset: 0; pointer-events: none; display: grid; place-items: center; }
+.heart__ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--terracotta); }
+.heart__dot { position: absolute; left: calc(50% - 3px); top: calc(50% - 3px); width: 6px; height: 6px; border-radius: 50%; }
+
+/* 19 Learn more hover (inside a link or button) */
+.learn-more { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 14px; font-weight: 500; color: var(--espresso); }
+.learn-more__label { position: relative; padding-bottom: 2px; }
+.learn-more__label::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.learn-more__chip { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--sand); overflow: hidden; transition: background 0.3s, border-color 0.3s, color 0.3s; }
+.learn-more__chip svg { grid-area: 1 / 1; transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); } .learn-more__chip svg:last-child { transform: translate(-160%, 160%); }
+:is(a, button):is(:hover, :focus-visible) .learn-more__label::after { transform: scaleX(1); }
+:is(a, button):is(:hover, :focus-visible) .learn-more__chip { background: var(--terracotta); border-color: var(--terracotta); color: var(--white); }
+:is(a, button):is(:hover, :focus-visible) .learn-more__chip svg:first-child { transform: translate(160%, -160%); }
+:is(a, button):is(:hover, :focus-visible) .learn-more__chip svg:last-child { transform: none; }
+
+/* 8 Avatar group hover */
+.avatar-group { display: flex; margin: 0 0 26px; padding: 0; }
+.avatar-group li { position: relative; margin-left: -14px; transition: margin 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); } .avatar-group li:first-child { margin-left: 0; }
+.avatar-group:hover li + li, .avatar-group:focus-within li + li { margin-left: 8px; }
+.avatar-group__item { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 3px solid var(--ivory); font: 400 20px var(--font-serif); color: var(--white); cursor: default; transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.avatar-group__item--0 { background: var(--terracotta); } .avatar-group__item--1 { background: var(--espresso); } .avatar-group__item--2 { background: var(--brown); } .avatar-group__item--3 { background: var(--sand); color: var(--espresso); }
+.avatar-group__item:hover, .avatar-group__item:focus-visible { transform: translateY(-6px) scale(1.08); z-index: 2; }
+.avatar-group__tip { position: absolute; top: calc(100% + 8px); left: 50%; transform: translate(-50%, -4px); display: grid; gap: 1px; background: var(--espresso); color: var(--white); border-radius: 12px; padding: 6px 12px; font: 400 12px/1.3 var(--font-sans); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 3; } .avatar-group__tip b { font-weight: 500; }
+.avatar-group__item:hover .avatar-group__tip, .avatar-group__item:focus-visible .avatar-group__tip { opacity: 1; transform: translate(-50%, 0); }
+
+/* 9 Card stack hover */
+.shortlist { display: grid; grid-template-columns: minmax(250px, 340px) 1fr; gap: 36px; align-items: center; margin: 8px 0 28px; } .shortlist h2 { margin-bottom: 8px; } .shortlist p { margin: 0 0 16px; color: var(--brown); }
+.card-stack { position: relative; display: block; height: 220px; width: min(330px, 100%); }
+.card-stack__card { position: absolute; left: 0; bottom: 0; display: block; width: 190px; background: var(--white); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); transform-origin: bottom left; transform: translate(calc(var(--i) * 10px), calc(var(--i) * -12px)) rotate(calc(var(--i) * 2deg)); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.card-stack:is(:hover, :focus-visible) .card-stack__card { transform: translate(calc(var(--i) * 56px), calc(var(--i) * -6px)) rotate(calc(var(--i) * 7deg)); }
+.card-stack__card img { width: 100%; height: 118px; object-fit: cover; } .card-stack__blank { display: block; height: 118px; background: var(--cream); }
+.card-stack__text { display: grid; gap: 2px; padding: 10px 14px 12px; } .card-stack__text strong { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .card-stack__text small { color: var(--brown); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 700px) { .shortlist { grid-template-columns: minmax(0, 1fr); } }
+
+/* 5 Gooey plus reveal */
+.quick { position: fixed; left: 20px; bottom: 20px; z-index: 55; width: 56px; height: 56px; }
+.quick__goo { position: absolute; left: -10px; bottom: -10px; width: 76px; height: 296px; pointer-events: none; }
+.quick__blob { position: absolute; left: 10px; bottom: 10px; width: 56px; height: 56px; border-radius: 50%; background: var(--terracotta); }
+.quick__item { position: absolute; left: 0; bottom: 0; width: 56px; height: 56px; }
+.quick__link { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; color: var(--white); } .quick__link:focus-visible { outline: 3px solid var(--espresso); outline-offset: 3px; }
+.quick__label { position: absolute; left: 68px; top: 50%; transform: translateY(-50%); background: var(--espresso); color: var(--white); font-size: 13px; padding: 6px 12px; border-radius: 99px; white-space: nowrap; pointer-events: none; }
+.quick__toggle { position: absolute; left: 0; bottom: 0; width: 56px; height: 56px; border: 0; border-radius: 50%; background: transparent; color: var(--white); display: grid; place-items: center; } .quick__toggle:focus-visible { outline: 3px solid var(--espresso); outline-offset: 3px; }
+@media (max-width: 640px) { .quick { left: 14px; bottom: 14px; } }
+
+/* 16 Dropdown menu morph (navbar account menu) */
+.account { position: relative; display: inline-block; }
+.account__sizer, .account__trigger { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.account__sizer { visibility: hidden; }
+.account__surface { position: absolute; top: 0; right: 0; overflow: hidden; background: var(--white); color: var(--espresso); z-index: 5; }
+.account__trigger { width: 100%; justify-content: space-between; background: none; border: 0; border-radius: 99px; }
+.account__list { padding: 2px 8px 10px; display: grid; gap: 2px; }
+.account__list a, .account__list button { display: block; width: 100%; text-align: left; padding: 10px 12px; min-height: 40px; border-radius: 14px; background: none; border: 0; font-size: 14px; } .account__list a:hover, .account__list button:hover { background: var(--cream); }
+@media (max-width: 900px) { .nav__pill .nav__account { display: none; } }
+
+/* 1 3D tilt: nothing to style, but keep the lifted card above its neighbours */
+.property-card--grid:hover, .stat-card:hover { position: relative; z-index: 1; }
+
+@media print { .toast-region { display: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .clearable__ghost { display: none; }
+  .shimmer-text { color: var(--brown); background: none; }
+  .card-stack__card, .avatar-group li, .avatar-group__item, .avatar-group__tip, .learn-more__label::after, .learn-more__chip, .learn-more__chip svg, .check__box path { transition: none; }
+}

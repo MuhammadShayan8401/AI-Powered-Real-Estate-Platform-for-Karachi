@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { Notice } from "@/components/ui/Notice";
 import { SkeletonCards } from "@/components/ui/Skeleton";
+import { SkeletonReveal } from "@/components/motion/SkeletonReveal";
 import { API_ENABLED } from "@/lib/api";
 
 /** Sample-rate check for one listing, used in the comparison table. Rentals have no sale verdict. */
@@ -44,13 +45,15 @@ export function SavedView() {
         <div className="chips">{["All", "House", "Apartment", "Plot"].map((t) => <button key={t} className={`chip ${type === t ? "is-on" : ""}`} aria-pressed={type === t} onClick={() => setType(t)}>{t}</button>)}</div>
         <Button variant="accent" disabled={picked.length < 2} onClick={() => setOpen(true)}>Compare ({picked.length}/3)</Button>
       </div>
-      {!ready ? <SkeletonCards count={3} /> : list.length ? (
+      <SkeletonReveal ready={ready} skeleton={<SkeletonCards count={3} />}>
+      {list.length ? (
         <div className="grid grid--cards">{list.map((p, i) => (
           <PropertyCard key={p.id} priority={i < 2} property={p} actions={<div className="card-actions">
             <button className={`btn btn--sm ${picked.includes(p.id) ? "btn--accent" : "btn--outline"}`} aria-pressed={picked.includes(p.id)} onClick={() => pick(p.id)}>{picked.includes(p.id) ? "Selected" : "Compare"}</button>
             <button className="btn btn--outline btn--sm" onClick={() => remove(p.id)}><X size={14} /> Remove</button></div>} />
         ))}</div>
       ) : <div className="card empty"><h3>No saved properties</h3><p>Save homes from <Link href="/search">search</Link> to build your shortlist.</p></div>}
+      </SkeletonReveal>
       <Modal open={open} title="Compare saved properties" onClose={() => setOpen(false)}>
         <div className="table-scroll"><table>
           <thead><tr><th scope="col"><span className="sr-only">Property</span></th>{compare.map((p) => <th scope="col" key={p.id}>{p.title}</th>)}</tr></thead>

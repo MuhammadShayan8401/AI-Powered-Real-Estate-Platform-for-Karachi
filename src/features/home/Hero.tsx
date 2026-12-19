@@ -8,6 +8,8 @@ import { AREA_NAMES } from "@/data/areas";
 import { Select, Input } from "@/components/forms/Field";
 import { Button } from "@/components/ui/Button";
 import { Segmented } from "@/components/forms/Segmented";
+import { ClearableInput } from "@/components/forms/ClearableInput";
+import { TextReveal } from "@/components/motion/TextReveal";
 
 type Mode = "smart" | "filter";
 const EXAMPLE = "3 bedroom apartment in Gulshan under 3 crore for buying";
@@ -39,16 +41,16 @@ export function Hero() {
         <Image src="/images/karachi-skyline-hero.webp" alt="Karachi coastline and skyline at sunset" fill priority sizes="100vw" />
       </motion.div>
       <div className="hero__veil" />
-        <motion.div className="wrap hero__content" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } } }}>
-        <motion.h1 variants={{ hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}>Know what a home is <em>truly</em> worth.</motion.h1>
-        <motion.p variants={{ hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}>Real prices, location scores and area trends across Karachi.</motion.p>
+      <motion.div className="wrap hero__content" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } } }}>
+        <h1><TextReveal text="Know what a home is truly worth." delay={0.1} /></h1>
+        <motion.p variants={{ hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}>Check asking prices, score locations and see the outlook for Karachi neighbourhoods.</motion.p>
         <motion.div className="search-panel" variants={{ hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}>
           <Segmented<Mode> label="Search mode" value={mode} onChange={setMode} options={[{ value: "smart", label: "Smart Search" }, { value: "filter", label: "Filter Search", icon: <SlidersHorizontal size={15} aria-hidden="true" /> }]} />
           {mode === "smart" ? (
             <form className="search-panel__smart" onSubmit={submitSmart} aria-label="Smart search">
               <div className="search-panel__row">
                 <label className="sr-only" htmlFor="hero-query">Describe the property you are looking for</label>
-                <input id="hero-query" className="control control--pill" value={sentence} onChange={(e) => setSentence(e.target.value)} placeholder="Describe the property you are looking for..." autoComplete="off" />
+                <ClearableInput id="hero-query" value={sentence} onValueChange={setSentence} clearLabel="Clear search" placeholder="Describe the property you are looking for..." autoComplete="off" />
                 <Button variant="accent"><Search size={16} /> Search</Button>
               </div>
               <p className="search-panel__example">Example: <button type="button" className="link-btn" onClick={() => setSentence(EXAMPLE)}>{EXAMPLE}</button></p>

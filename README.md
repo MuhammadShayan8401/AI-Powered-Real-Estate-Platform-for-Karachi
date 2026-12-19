@@ -149,3 +149,7 @@ Logo files (`public/assets/logos/`):
 - Language-model assistant (replace `askAssistant`).
 - Verified development-project records with sources (`src/data/development.ts` is intentionally empty).
 - Admin user and listing management, reports and data-quality metrics.
+
+## Interaction effects
+
+The 20 micro-interactions (tilt, toasts, gooey menu, checkbox draw and so on) and where each is used: see [docs/MOTION.md](docs/MOTION.md).

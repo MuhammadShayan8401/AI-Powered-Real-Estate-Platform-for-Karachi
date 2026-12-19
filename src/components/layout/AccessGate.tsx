@@ -20,7 +20,7 @@ export function AccessGate({ roles, nextPath, what, bare = false, redirect = tru
     : <section className="section section--top"><div className="wrap wrap--narrow">{body}</div></section>;
   if (!ready || (redirect && !user)) return frame(<div className="card empty" aria-busy="true">{ready ? "Redirecting to login…" : "Loading…"}</div>);
   if (!user) return frame(
-    <div className="card empty"><h2 className="h3">Log in to continue</h2><p>{what} This is a demo login with no real password.</p>
+    <div className="card empty"><h2 className="h3">Log in to continue</h2><p>{what} This demo login does not use a password.</p>
       <div className="button-row"><Button variant="accent" href={loginUrl(nextPath)}>Log in</Button><Button variant="outline" href={signupUrl(nextPath)}>Sign up</Button></div></div>);
   if (roles && !roles.includes(user.role)) return frame(
     <div className="card empty"><h2 className="h3">This area is for {roles.join(" / ")} accounts</h2><p>{what} You are logged in as <strong>{user.email}</strong>.</p>

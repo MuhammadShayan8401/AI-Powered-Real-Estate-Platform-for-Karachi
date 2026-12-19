@@ -6,6 +6,7 @@ import { askAssistant } from "@/lib/assistant";
 import { KEYS } from "@/lib/storage";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { Button } from "@/components/ui/Button";
+import { ShimmerText } from "@/components/motion/ShimmerText";
 
 export const CHAT_SUGGESTIONS = ["Compare DHA and Clifton", "Is renting better than buying?", "How do I check an asking price?", "Tell me about Gulshan-e-Iqbal"];
 const WELCOME: ChatMessage = { id: "welcome", role: "assistant", text: "Salam! Ask me about areas, buying, renting or price checks." };
@@ -31,7 +32,7 @@ export function ChatPanel({ autoFocus = false }: { autoFocus?: boolean }) {
     try {
       const reply = await askAssistant(q);
       setMessages((m) => [...m, { id: `a${Date.now()}`, role: "assistant", text: reply }]);
-    } catch (err) { setError(err instanceof Error ? err.message : "Something went wrong. Please try again."); }
+    } catch (err) { setError(err instanceof Error ? err.message : "Something went wrong, so please try again."); }
     finally { setLoading(false); }
   };
   const onSubmit = (e: FormEvent) => { e.preventDefault(); void send(input); };
@@ -41,7 +42,7 @@ export function ChatPanel({ autoFocus = false }: { autoFocus?: boolean }) {
       <div className="chat__log" role="log" aria-live="polite" aria-label="Conversation">
         {list.map((m) => <div key={m.id} className={`bubble bubble--${m.role}`}>{m.text}</div>)}
         {onlyWelcome && <p className="muted chat__empty">Pick an example or type a question.</p>}
-        {loading && <div className="bubble bubble--assistant bubble--typing" aria-label="Assistant is typing"><i /><i /><i /></div>}
+        {loading && <div className="bubble bubble--assistant bubble--typing" aria-label="Assistant is typing"><i /><i /><i /><ShimmerText>Thinking</ShimmerText></div>}
         <div ref={endRef} />
       </div>
       {error && <p className="field__error" role="alert">{error}</p>}

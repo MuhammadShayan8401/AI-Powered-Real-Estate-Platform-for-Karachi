@@ -12,13 +12,14 @@ export function ContactSellerModal({ property: p, open, onClose }: { property: P
   const [v, setV] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({});
   const [done, setDone] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const err: typeof errors = {};
     if (v.name.trim().length < 2) err.name = "Enter your name.";
     if (!isEmail(v.email)) err.email = "Enter a valid email address.";
     if (v.message.trim().length < 10) err.message = "Write a short message (at least 10 characters).";
-    setErrors(err); setDone(Object.keys(err).length === 0);
+    setErrors(err); setDone(Object.keys(err).length === 0); setAttempt((n) => n + 1);
   };
   const close = () => { setDone(false); setErrors({}); onClose(); };
   return (
@@ -27,9 +28,9 @@ export function ContactSellerModal({ property: p, open, onClose }: { property: P
       <dl className="spec-list"><div><dt>Seller</dt><dd>{p.seller?.name}</dd></div><div><dt>Phone</dt><dd>{p.seller?.phone}</dd></div><div><dt>Email</dt><dd>{p.seller?.email}</dd></div></dl>
       {done ? <Notice tone="success">Demo: nothing was sent.</Notice> : (
         <form className="form-card" onSubmit={submit} noValidate>
-          <Input label="Your name" value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} error={errors.name} />
-          <Input label="Your email" type="email" value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} error={errors.email} />
-          <TextArea label="Message" value={v.message} onChange={(e) => setV({ ...v, message: e.target.value })} error={errors.message} rows={4} />
+          <Input label="Your name" value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} error={errors.name} attempt={attempt} />
+          <Input label="Your email" type="email" value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} error={errors.email} attempt={attempt} />
+          <TextArea label="Message" value={v.message} onChange={(e) => setV({ ...v, message: e.target.value })} error={errors.message} attempt={attempt} rows={4} />
           <Button variant="accent">Check enquiry (demo)</Button>
         </form>)}
     </Modal>

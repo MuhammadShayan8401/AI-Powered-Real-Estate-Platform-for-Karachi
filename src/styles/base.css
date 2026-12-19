@@ -12,7 +12,7 @@ button { cursor: pointer; } ul, ol { margin: 0; padding: 0; list-style: none; }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 100; background: var(--white); padding: 8px 14px; border-radius: 99px; }
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; } .wrap--narrow { max-width: 880px; }
 .center { text-align: center; display: grid; justify-items: center; gap: 10px; }
-.muted { color: var(--brown); font-size: 14px; } .muted-light { color: #d8c9bb; font-size: 13px; }
+.muted { color: var(--brown); font-size: 14px; } .muted-light { color: #cfcfcc; font-size: 13px; }
 .eyebrow { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terracotta); font-weight: 600; margin-bottom: 12px; }
 .lead { color: var(--brown); max-width: 56ch; font-size: 18px; margin: 14px 0 0; }
 .h2 { font-size: clamp(34px, 5vw, 62px); margin-bottom: 14px; } .h3 { font-size: 22px; margin: 22px 0 12px; letter-spacing: -0.015em; }

@@ -13,6 +13,8 @@ import { PropertyCard } from "@/components/cards/PropertyCard";
 import { Input, Select } from "@/components/forms/Field";
 import { Notice } from "@/components/ui/Notice";
 import { SkeletonCards } from "@/components/ui/Skeleton";
+import { SkeletonReveal } from "@/components/motion/SkeletonReveal";
+import { ShimmerText } from "@/components/motion/ShimmerText";
 import { Button } from "@/components/ui/Button";
 import { Segmented } from "@/components/forms/Segmented";
 import { SmartSearchBox } from "./SmartSearchBox";
@@ -83,7 +85,7 @@ export function SearchView({ initial }: { initial: SearchInit }) {
   const total = API_ENABLED ? remote.total : localResults.length;
   // "Search this area" narrows the list to listings inside the visible map; the map itself keeps showing every result.
   const shown = useMemo(() => areaBounds ? results.filter((p) => p.latitude != null && p.longitude != null && p.latitude >= areaBounds.south && p.latitude <= areaBounds.north && p.longitude >= areaBounds.west && p.longitude <= areaBounds.east) : results, [results, areaBounds]);
-  const pins = useMemo<MapPin[]>(() => results.filter((p) => p.latitude != null && p.longitude != null).map((p) => ({ id: p.id, lat: p.latitude!, lng: p.longitude!, label: `${p.title} · ${p.area}`, href: `/property/${p.id}` })), [results]);
+  const pins = useMemo<MapPin[]>(() => results.filter((p) => p.latitude != null && p.longitude != null).map((p) => ({ id: p.id, lat: p.latitude!, lng: p.longitude!, label: `${p.title}, ${p.area}`, href: `/property/${p.id}` })), [results]);
 
   return (
     <section className="section section--top"><div className="wrap">
@@ -112,7 +114,7 @@ export function SearchView({ initial }: { initial: SearchInit }) {
         </div>
       </>}
       <div className="toolbar">
-        <strong aria-live="polite">{API_ENABLED && remote.loading ? "Searching…" : `${areaBounds ? shown.length : total} ${(areaBounds ? shown.length : total) === 1 ? "property" : "properties"}`}</strong>
+        <strong aria-live="polite">{API_ENABLED && remote.loading ? <ShimmerText>Searching…</ShimmerText> : `${areaBounds ? shown.length : total} ${(areaBounds ? shown.length : total) === 1 ? "property" : "properties"}`}</strong>
         <div className="toolbar__views">
           {view === "smart" && <label className="sr-only" htmlFor="sort-smart">Sort results</label>}
           {view === "smart" && <select id="sort-smart" className="control control--sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>{["Featured", "Price: low to high", "Price: high to low"].map((o) => <option key={o}>{o}</option>)}</select>}
@@ -123,8 +125,10 @@ export function SearchView({ initial }: { initial: SearchInit }) {
       </div>
       {areaBounds && <p className="muted">Showing the selected map area. <button type="button" className="link-btn" onClick={() => setAreaBounds(null)}>Clear area</button></p>}
       {showMap && pins.length > 0 && <div className="card" style={{ marginBottom: 16 }}><PropertyMap pins={pins} height={420} label="Map of search results" highlightId={hoverId} onPinClick={setHoverId} onSearchArea={setAreaBounds} areaActive={!!areaBounds} onClearArea={() => setAreaBounds(null)} /></div>}
-      {API_ENABLED && remote.loading && !results.length ? <SkeletonCards list={list} count={list ? 4 : 6} /> : shown.length ? <div className={`grid ${list ? "grid--list" : "grid--cards"}`}>{shown.map((p, i) => <PropertyCard key={p.id} priority={i < 2} property={p} layout={list ? "list" : "grid"} onHover={setHoverId} linked={hoverId === p.id} />)}</div>
+      <SkeletonReveal ready={!(API_ENABLED && remote.loading && !results.length)} skeleton={<SkeletonCards list={list} count={list ? 4 : 6} />}>
+      {shown.length ? <div className={`grid ${list ? "grid--list" : "grid--cards"}`}>{shown.map((p, i) => <PropertyCard key={p.id} priority={i < 2} property={p} layout={list ? "list" : "grid"} onHover={setHoverId} linked={hoverId === p.id} />)}</div>
         : <div className="card empty"><h3>No exact matches found</h3><p>Try raising the budget or removing a filter.</p><Button onClick={reset}>Reset filters</Button></div>}
+      </SkeletonReveal>
     </div></section>
   );
 }

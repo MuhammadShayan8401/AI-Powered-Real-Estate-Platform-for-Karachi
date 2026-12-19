@@ -1,4 +1,5 @@
 "use client";
+import { Checkbox } from "@/components/forms/Checkbox";
 import { AREA_NAMES } from "@/data/areas";
 import { propertyTypeNeedsRooms } from "@/lib/listings";
 import type { ListingErrors, ListingFormValues } from "@/lib/listingValidation";
@@ -37,7 +38,7 @@ export function PropertyForm({ values: v, errors: e, images, onChange, onImages,
         </div>
         {rooms ? <div className="form-row"><Input label="Bedrooms" type="number" min={0} max={20} value={v.beds} onChange={(x) => set("beds", x.target.value)} error={e.beds} /><Input label="Bathrooms" type="number" min={0} max={20} value={v.baths} onChange={(x) => set("baths", x.target.value)} error={e.baths} /></div> : <p className="muted">Bedrooms and bathrooms are not needed for plots.</p>}
         <div className="form-row">
-          <label className="check"><input type="checkbox" checked={v.parking} onChange={(x) => set("parking", x.target.checked)} /> Parking available</label>
+          <Checkbox checked={v.parking} onChange={(x) => set("parking", x.target.checked)}>Parking available</Checkbox>
           {rooms && <Field label="Furnishing"><select className="control" value={v.furnished} onChange={(x) => set("furnished", x.target.value as ListingFormValues["furnished"])}><option>Unfurnished</option><option>Furnished</option></select></Field>}
         </div>
       </fieldset>

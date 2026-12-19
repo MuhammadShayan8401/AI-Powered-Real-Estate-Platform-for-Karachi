@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 export function Prose({ children }: { children: ReactNode }) {
   return (
     <section className="section section--top">
-      <div className="wrap wrap--narrow"><div className="card prose">{children}</div></div>
+      <div className="wrap wrap--narrow prose">{children}</div>
     </section>
   );
 }

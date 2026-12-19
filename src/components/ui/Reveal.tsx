@@ -1,11 +1,6 @@
-"use client";
-import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
-/** Eases content in once as it scrolls into view. `delay` is in milliseconds, for staggering siblings. */
-export function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
-  return (
-    <motion.div className={`reveal-m ${className}`} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.8, delay: delay / 1000 }}>{children}</motion.div>
-  );
+/** Plain wrapper. Content is shown as the page loads, with no fade or slide on scroll. */
+export function Reveal({ children, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
+  return <div className={className}>{children}</div>;
 }

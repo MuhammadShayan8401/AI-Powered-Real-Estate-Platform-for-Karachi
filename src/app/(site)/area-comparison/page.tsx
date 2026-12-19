@@ -4,5 +4,5 @@ import { ComparisonView } from "@/features/comparison/ComparisonView";
 
 export const metadata: Metadata = { title: "Area Comparison" };
 export default function ComparisonPage() {
-  return (<><PageHeader eyebrow="Area comparison" title={<>Two areas, <em>one</em> clear picture</>} intro="Compare up to four areas." /><ComparisonView /></>);
+  return (<><PageHeader title={<>Two areas, one clear picture</>} intro="Compare up to four areas." /><ComparisonView /></>);
 }

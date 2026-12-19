@@ -12,14 +12,13 @@ export function AreaOutlook({ area }: { area: string }) {
   const data = getAreaOutlook(area);
   if (!data) {
     return (
-      <section className="card outlook" aria-labelledby="outlook-title"><h2 id="outlook-title" className="h3">Area Outlook &amp; Future Forecast</h2>
-        <p className="muted">Forecast data is not available for {area} yet. No estimate is shown rather than guessing one.</p></section>);
+      <section className="card outlook" aria-labelledby="outlook-title"><h2 id="outlook-title" className="h3">Area outlook and forecast</h2>
+        <p className="muted">Forecast data is not available for {area} yet. No estimate is shown, rather than a guess.</p></section>);
   }
   const { profile, horizons, series, factors, projects } = data;
   return (
     <section className="card outlook" aria-labelledby="outlook-title">
-      <div className="eyebrow">{profile.name}</div>
-      <h2 id="outlook-title" className="h3 outlook__title">Area Outlook &amp; Future Forecast</h2>
+      <h2 id="outlook-title" className="h3 outlook__title">Outlook for {profile.name}</h2>
       <Notice>Illustrative sample data, not market prices.</Notice>
       <div className="grid grid--stats-sm">
         <StatCard label="Indicative area rate (sample)" value={`${formatPkr(data.ratePerSqYd)}`} note="per sq yd" />

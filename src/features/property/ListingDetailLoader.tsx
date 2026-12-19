@@ -18,10 +18,10 @@ export function ListingDetailLoader({ id }: { id: string }) { return API_ENABLED
 function ApiListingDetail({ id }: { id: string }) {
   const { admin, ready: adminReady } = useAdminSession();
   const { property: p, ready, error } = useRemoteProperty(id, !!admin);
-  if (!ready || !adminReady) return <><PageHeader eyebrow="Property" title="Loading…" intro="Fetching the listing." /><section className="section section--top"><div className="wrap"><SkeletonDetail /></div></section></>;
-  if (!p) return <><PageHeader eyebrow="Property" title="Listing not available" intro="It may have been removed or is awaiting approval." /><section className="section section--top"><div className="wrap"><div className="card empty"><p>{error ?? "This listing is not available."}</p><Button href="/search">Back to search</Button></div></div></section></>;
+  if (!ready || !adminReady) return <><PageHeader title="Loading…" intro="Fetching the listing." /><section className="section section--top"><div className="wrap"><SkeletonDetail /></div></section></>;
+  if (!p) return <><PageHeader title="Listing not available" intro="It may have been removed or is awaiting approval." /><section className="section section--top"><div className="wrap"><div className="card empty"><p>{error ?? "This listing is not available."}</p><Button href="/search">Back to search</Button></div></div></section></>;
   return <>
-    <PageHeader eyebrow={`${p.type} · ${p.area}`} title={p.title} intro={p.source === "sample" ? "Sample listing." : "Seller-submitted listing."} />
+    <PageHeader title={p.title} intro={p.source === "sample" ? `${p.type} in ${p.area}, shown as a sample listing.` : `${p.type} in ${p.area}, submitted by the seller.`} />
     <PropertyDetail property={p} banner={p.status && p.status !== "Approved" ? <Notice>This listing is <strong>{p.status}</strong> and is not visible to the public. Only the seller and administrators can see this page.</Notice> : undefined} />
   </>;
 }
@@ -30,13 +30,13 @@ function LocalListingDetail({ id }: { id: string }) {
   const { listings, ready } = useListings();
   const { user, ready: userReady } = useCurrentUser();
   const { admin, ready: adminReady } = useAdminSession();
-  if (!ready || !userReady || !adminReady) return <><PageHeader eyebrow="Property" title="Loading…" intro="Fetching the listing." /><section className="section section--top"><div className="wrap"><SkeletonDetail /></div></section></>;
+  if (!ready || !userReady || !adminReady) return <><PageHeader title="Loading…" intro="Fetching the listing." /><section className="section section--top"><div className="wrap"><SkeletonDetail /></div></section></>;
   const l = listings.find((x) => x.id === id);
   const allowed = l && (l.status === "Approved" || isOwner(l, user?.email) || !!admin);
-  if (!l || !allowed) return <><PageHeader eyebrow="Property" title="Listing not available" intro="It may have been removed or is awaiting approval." /><section className="section section--top"><div className="wrap"><div className="card empty"><p>Seller listings are demo records stored only in the browser where they were created.</p><Button href="/search">Back to search</Button></div></div></section></>;
+  if (!l || !allowed) return <><PageHeader title="Listing not available" intro="It may have been removed or is awaiting approval." /><section className="section section--top"><div className="wrap"><div className="card empty"><p>Seller listings are demo records stored only in the browser where they were created.</p><Button href="/search">Back to search</Button></div></div></section></>;
   const p = listingToProperty(l);
   return <>
-    <PageHeader eyebrow={`${l.type} · ${l.area}`} title={l.title} intro="Seller-submitted listing." />
+    <PageHeader title={l.title} intro={`${l.type} in ${l.area}, submitted by the seller.`} />
     <PropertyDetail property={p} banner={l.status !== "Approved" ? <Notice>This listing is <strong>{l.status}</strong> and is not visible to the public. Only the seller and administrators can see this page.{l.rejectionReason ? ` Reason: ${l.rejectionReason}` : ""}</Notice> : undefined} />
   </>;
 }

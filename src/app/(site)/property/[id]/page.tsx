@@ -20,5 +20,5 @@ export default async function PropertyPage({ params }: { params: Params }) {
   if (id.startsWith(USER_ID_PREFIX) && /^[a-z0-9-]+$/.test(id)) return <ListingDetailLoader id={id} />; // seller demo listing (browser storage)
   const p = /^\d+$/.test(id) ? getProperty(Number(id)) : undefined;
   if (!p) notFound();
-  return (<><PageHeader eyebrow={`${p.type} · ${p.area}`} title={p.title} intro="Sample listing." /><PropertyDetail property={{ ...p, source: "sample" }} /></>);
+  return (<><PageHeader title={p.title} intro={`${p.type} in ${p.area}, shown as a sample listing.`} /><PropertyDetail property={{ ...p, source: "sample" }} /></>);
 }

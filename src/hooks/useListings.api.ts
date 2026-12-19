@@ -33,7 +33,7 @@ export function useApiListings(scope: ListingScope = "mine"): ListingsApi {
       const r = await fn();
       window.dispatchEvent(new Event(LISTINGS_EVENT));
       return { ok: true, listing: r ? apiToListing(r) : undefined };
-    } catch (e) { return { ok: false, error: e instanceof ApiError ? e.message : "Something went wrong. Please try again." }; }
+    } catch (e) { return { ok: false, error: e instanceof ApiError ? e.message : "Something went wrong, so please try again." }; }
   };
 
   const save = (fields: ListingFields, _a: Actor, submit: boolean, editId?: string) =>

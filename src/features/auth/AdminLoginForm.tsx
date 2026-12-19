@@ -42,7 +42,7 @@ export function AdminLoginForm() {
   return (
     <AuthShell>
       <form className="auth__form" onSubmit={submit} noValidate>
-        <h1>Administrator <em>sign in</em></h1>
+        <h1>Administrator sign in</h1>
         <p className="lead">Review and approve listings.</p>
         <Field label="Admin email" error={errors.email}><input className="control" type="email" value={v.email} autoComplete="username" onChange={(e) => { setV({ ...v, email: e.target.value }); setErrors({ ...errors, email: undefined }); }} /></Field>
         <Field label="Password" error={errors.password}>
@@ -51,7 +51,7 @@ export function AdminLoginForm() {
         </Field>
         {failure && <Notice tone="error">{failure}</Notice>}
         <Button variant="accent" full>Sign in</Button>
-        {!API_ENABLED && <Notice>Demo login. Not production security.</Notice>}
+        {!API_ENABLED && <Notice>This is a demo login and not production security.</Notice>}
         <Link className="link-btn" href="/">Back to site</Link>
       </form>
     </AuthShell>

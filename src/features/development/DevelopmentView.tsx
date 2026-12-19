@@ -27,7 +27,7 @@ export function DevelopmentView() {
         </div>
         <div>
           <Image className="banner" src="/images/bahria-town-villas-street.webp" alt="Wide residential street lined with palm trees and villas" width={1066} height={800} priority sizes="(max-width: 900px) 100vw, 60vw" />
-          <div className="card"><h3 className="h3">Illustrative impact by category · {area}</h3>
+          <div className="card"><h3 className="h3">Illustrative impact by category in {area}</h3>
             {cats.length ? <BarList rows={cats.map((c) => [c, score(c)])} format={(v) => `${v.toFixed(1)} / 10`} max={10} /> : <p className="muted">Select a category.</p>}
           </div>
           <div className="card"><h3 className="h3">What each category means</h3><ul className="plain-list">{cats.map((c) => <li key={c}><strong>{c}.</strong> {CATEGORY_NOTES[c]}</li>)}</ul></div>

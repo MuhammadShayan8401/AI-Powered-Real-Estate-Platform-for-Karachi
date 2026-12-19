@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { UserProfile } from "@/types";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useProperties } from "@/hooks/useProperties";
@@ -16,10 +16,13 @@ import { Input } from "@/components/forms/Field";
 import { Button } from "@/components/ui/Button";
 import { Notice } from "@/components/ui/Notice";
 import { API_ENABLED, api } from "@/lib/api";
+import { CardStack } from "@/components/motion/CardStack";
+import { confetti } from "@/lib/confetti";
+import { formatMoney } from "@/lib/format";
 
 type Tab = "Overview" | "My Properties" | "Saved" | "History" | "Notifications" | "Settings";
 const GUEST: UserProfile = { name: "Demo User", email: "demo@example.com", role: "User" };
-const NOTICES: Record<string, string> = { submitted: "Your listing was submitted and is now Pending Approval. It will appear in search after an admin approves it.", draft: "Draft saved. You can finish and submit it from My Properties." };
+const NOTICES: Record<string, string> = { submitted: "Your listing was submitted and is now Pending Approval. It will appear in search after an admin approves it.", draft: "Draft saved, and you can finish and submit it from My Properties." };
 const NOTIFICATIONS = ["Sample: a saved property was updated.", "Sample: your price check was completed.", "Welcome! Explore the tools from the navigation bar."];
 
 export function DashboardView({ initialTab, notice }: { initialTab?: string; notice?: string }) {
@@ -37,6 +40,8 @@ export function DashboardView({ initialTab, notice }: { initialTab?: string; not
   const form = draft ?? user;
   const recent = (Array.isArray(viewed) ? viewed : []).map((id) => properties.find((p) => p.id === id)).filter((p): p is NonNullable<typeof p> => !!p).slice(0, 3);
   const savedList = properties.filter((p) => saved.includes(p.id));
+
+  useEffect(() => { if (notice === "submitted") confetti(); }, [notice]);
 
   const save = (e: React.FormEvent) => {
     e.preventDefault();
@@ -59,6 +64,12 @@ export function DashboardView({ initialTab, notice }: { initialTab?: string; not
           <StatCard label="Saved properties" value={savedList.length} /><StatCard label="Price checks" value={history.filter((h) => h.kind === "Price check").length} />
           <StatCard label="Investment runs" value={history.filter((h) => h.kind === "Investment").length} /><StatCard label="Properties viewed" value={viewed.length} />
         </div>
+        {savedList.length > 0 && (
+          <div className="shortlist">
+            <CardStack href="/saved-properties" label={`Open your ${savedList.length} saved properties`} items={savedList.map((p) => ({ id: p.id, title: p.title, sub: `${p.area}, ${formatMoney(p.price)}${p.mode === "Rent" ? "/mo" : ""}`, image: p.image }))} />
+            <div><h2 className="h3">Your shortlist</h2><p>{savedList.length} saved {savedList.length === 1 ? "property" : "properties"}. Pick up to three to compare side by side.</p><Button variant="outline" small href="/saved-properties">Open saved</Button></div>
+          </div>
+        )}
         <h2 className="h3">Recently viewed</h2>
         {recent.length ? <div className="grid grid--cards">{recent.map((p, i) => <PropertyCard key={p.id} priority={i < 2} property={p} />)}</div> : <div className="card empty"><p>No properties viewed yet. <Link href="/search">Browse listings</Link></p></div>}
       </>}
@@ -66,7 +77,7 @@ export function DashboardView({ initialTab, notice }: { initialTab?: string; not
       {tab === "Saved" && (savedList.length ? <div className="grid grid--cards">{savedList.map((p, i) => <PropertyCard key={p.id} priority={i < 2} property={p} />)}</div> : <div className="card empty"><p>Nothing saved yet. <Link href="/search">Browse listings</Link></p></div>)}
       {tab === "History" && (history.length ? <div className="card table-card"><div className="table-scroll"><table><thead><tr><th scope="col">Tool</th><th scope="col">Input</th><th scope="col">Result</th><th scope="col">When</th></tr></thead>
         <tbody>{history.map((h) => <tr key={h.id}><td>{h.kind}</td><td>{h.summary}</td><td>{h.result}</td><td>{new Date(h.at).toLocaleString("en-PK")}</td></tr>)}</tbody></table></div><Button variant="outline" small onClick={clear}>Clear history</Button></div>
-        : <div className="card empty"><p>No history yet. Run a <Link href="/price-check">price check</Link> or an <Link href="/investment">investment analysis</Link>.</p></div>)}
+        : <div className="card empty"><p>No history yet, so run a <Link href="/price-check">price check</Link> or an <Link href="/investment">investment analysis</Link>.</p></div>)}
       {tab === "Notifications" && <div className="card"><ul className="plain-list">{NOTIFICATIONS.map((n) => <li key={n}>{n}</li>)}</ul></div>}
       {tab === "Settings" && <form className="card form-card form-card--narrow" onSubmit={save} noValidate>
         <Input label="Name" value={form.name} onChange={(e) => setDraft({ ...form, name: e.target.value })} />

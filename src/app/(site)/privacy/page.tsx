@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Privacy Policy" };
 
 export default function PrivacyPage() {
   return (<>
-    <PageHeader eyebrow="Legal" title={<>Privacy <em>policy</em></>} intro="Last updated December 2026." />
+    <PageHeader title={<>Privacy policy</>} intro="Last updated December 2026." />
     <Prose>
       <ProseSection title="What we collect">
         <ul>

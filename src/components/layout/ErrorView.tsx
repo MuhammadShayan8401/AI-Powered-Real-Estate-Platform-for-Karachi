@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 export function ErrorView({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => { console.error(error); }, [error]);
   return (<>
-    <PageHeader eyebrow="Something went wrong" title={<>This page <em>hit a problem</em></>} intro="An unexpected error stopped this page from loading. Your data is safe. You can try again or head back." />
+    <PageHeader title={<>This page hit a problem</>} intro="An unexpected error stopped this page from loading, but your data is safe, so you can try again or head back." />
     <section className="section section--top">
       <div className="wrap wrap--narrow" style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
         <Button variant="accent" type="button" onClick={reset}>Try again</Button>

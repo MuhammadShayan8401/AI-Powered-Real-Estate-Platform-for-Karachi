@@ -1,7 +1,7 @@
 :root {
   /* Palette (approved): cream, terracotta, espresso */
-  --cream: #f5ede3; --ivory: #faf7f2; --terracotta: #a95e3d; --terracotta-dark: #8f4d30; --sand: #d8c2a6;
-  --espresso: #24201d; --brown: #6b5142; --border: #e8ded1; --white: #fff;
+  --cream: #f4f4f3; --ivory: #ffffff; --terracotta: #a95e3d; --terracotta-dark: #8f4d30; --sand: #d6d6d3;
+  --espresso: #24201d; --brown: #5d5b57; --border: #e3e3e0; --white: #fff;
   --good-bg: #e3ebd6; --good-fg: #3d5222; --bad-bg: #f4d9cf; --bad-fg: #7d3418; --warn-bg: #f3e5c0; --warn-fg: #5a4208;
   /* Type */
   --font-sans: "Hanken Grotesk", system-ui, sans-serif; --font-serif: "Newsreader", Georgia, serif; --font-urdu: "Noto Nastaliq Urdu", serif;
